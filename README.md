@@ -14,9 +14,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -41,12 +42,29 @@ Capturas reales de `npm run build` + `npm run start`. El panel muestra cifras **
 
 Pulsa una imagen para verla en grande.
 
-| | |
-|:---:|:---:|
-| <a href="docs/screenshots/qr-color-indigo.png"><img src="docs/screenshots/qr-color-indigo.png" alt="QR índigo de un enlace de ejemplo y botón Descargar PNG" width="420" /></a><br /><sub>QR generado con el color índigo</sub> | <a href="docs/screenshots/qr-con-logo.png"><img src="docs/screenshots/qr-con-logo.png" alt="QR con un logo de ejemplo en el centro" width="420" /></a><br /><sub>Logo superpuesto en la vista previa (no se incrusta en el PNG)</sub> |
-| <a href="docs/screenshots/ajustes-avanzados.png"><img src="docs/screenshots/ajustes-avanzados.png" alt="Ventana Ajustes Avanzados con logotipo y nivel de corrección" width="420" /></a><br /><sub>Ajustes avanzados: logotipo y nivel de corrección</sub> | <a href="docs/screenshots/error-texto-largo.png"><img src="docs/screenshots/error-texto-largo.png" alt="Error al escribir un texto demasiado largo para un QR" width="420" /></a><br /><sub>Error cuando el texto supera la capacidad del QR</sub> |
-| <a href="docs/screenshots/escaner-proximamente.png"><img src="docs/screenshots/escaner-proximamente.png" alt="Pestaña Escáner Web con el botón de cámara deshabilitado" width="420" /></a><br /><sub>El escáner aún es un marcador «próximamente»</sub> | <a href="docs/screenshots/manual.png"><img src="docs/screenshots/manual.png" alt="Página Manual de Uso" width="420" /></a><br /><sub>Manual en `/ayuda`</sub> |
-| <a href="docs/screenshots/movil.png"><img src="docs/screenshots/movil.png" alt="Generador en pantalla de móvil" width="200" /></a><br /><sub>Generador en el móvil</sub> |  |
+<table>
+  <tr>
+    <td align="center" valign="top" width="100%"><a href="docs/screenshots/qr-color-indigo.png"><img src="docs/screenshots/qr-color-indigo.png" width="100%" alt="QR índigo de un enlace de ejemplo y botón Descargar PNG" /></a><br /><sub>QR generado con el color índigo</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/qr-con-logo.png"><img src="docs/screenshots/qr-con-logo.png" width="100%" alt="QR con un logo de ejemplo en el centro" /></a><br /><sub>Logo superpuesto en la vista previa (no se incrusta en el PNG)</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/ajustes-avanzados.png"><img src="docs/screenshots/ajustes-avanzados.png" width="100%" alt="Ventana Ajustes Avanzados con logotipo y nivel de corrección" /></a><br /><sub>Ajustes avanzados: logotipo y nivel de corrección</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/error-texto-largo.png"><img src="docs/screenshots/error-texto-largo.png" width="100%" alt="Error al escribir un texto demasiado largo para un QR" /></a><br /><sub>Error cuando el texto supera la capacidad del QR</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/escaner-proximamente.png"><img src="docs/screenshots/escaner-proximamente.png" width="100%" alt="Pestaña Escáner Web con el botón de cámara deshabilitado" /></a><br /><sub>El escáner aún es un marcador «próximamente»</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="74%"><a href="docs/screenshots/manual.png"><img src="docs/screenshots/manual.png" width="100%" alt="Página Manual de Uso" /></a><br /><sub>Manual en <code>/ayuda</code></sub></td>
+    <td align="center" valign="top" width="26%"><a href="docs/screenshots/movil.png"><img src="docs/screenshots/movil.png" width="100%" alt="Generador en pantalla de móvil" /></a><br /><sub>Generador en el móvil</sub></td>
+  </tr>
+</table>
 
 ## ✨ Características
 
@@ -151,6 +169,10 @@ subido se lee como data URL local y no se envía a ningún servidor.
 - **Analíticas reales, QR dinámicos, historial, cuentas:** el panel usa datos fijos; los botones "Ingresar" y "Prueba Pro" no hacen nada.
 - **Textos que exageran:** el subtítulo de la portada y `docs/MANUAL_DE_USO.md` (aún titulado "QR Pro Ultimate") describen funciones que no están implementadas; `docs/sdd/spec.md` es el plan, no el estado.
 - `legacy_vanilla_js/` es histórico: sus afirmaciones no están re-verificadas.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
