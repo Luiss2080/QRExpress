@@ -37,13 +37,24 @@ alcance **planeado**; este README solo afirma lo que el código de `src/` hace h
 
 Capturas reales de `npm run build` + `npm run start`. El panel muestra cifras **hardcodeadas**.
 
+### 📱 Más capturas
+
+Pulsa una imagen para verla en grande.
+
+| | |
+|:---:|:---:|
+| <a href="docs/screenshots/qr-color-indigo.png"><img src="docs/screenshots/qr-color-indigo.png" alt="QR índigo de un enlace de ejemplo y botón Descargar PNG" width="420" /></a><br /><sub>QR generado con el color índigo</sub> | <a href="docs/screenshots/qr-con-logo.png"><img src="docs/screenshots/qr-con-logo.png" alt="QR con un logo de ejemplo en el centro" width="420" /></a><br /><sub>Logo superpuesto en la vista previa (no se incrusta en el PNG)</sub> |
+| <a href="docs/screenshots/ajustes-avanzados.png"><img src="docs/screenshots/ajustes-avanzados.png" alt="Ventana Ajustes Avanzados con logotipo y nivel de corrección" width="420" /></a><br /><sub>Ajustes avanzados: logotipo y nivel de corrección</sub> | <a href="docs/screenshots/error-texto-largo.png"><img src="docs/screenshots/error-texto-largo.png" alt="Error al escribir un texto demasiado largo para un QR" width="420" /></a><br /><sub>Error cuando el texto supera la capacidad del QR</sub> |
+| <a href="docs/screenshots/escaner-proximamente.png"><img src="docs/screenshots/escaner-proximamente.png" alt="Pestaña Escáner Web con el botón de cámara deshabilitado" width="420" /></a><br /><sub>El escáner aún es un marcador «próximamente»</sub> | <a href="docs/screenshots/manual.png"><img src="docs/screenshots/manual.png" alt="Página Manual de Uso" width="420" /></a><br /><sub>Manual en `/ayuda`</sub> |
+| <a href="docs/screenshots/movil.png"><img src="docs/screenshots/movil.png" alt="Generador en pantalla de móvil" width="200" /></a><br /><sub>Generador en el móvil</sub> |  |
+
 ## ✨ Características
 
 | Característica | Detalle (verificado en código) |
 |---|---|
 | QR en tiempo real | Se regenera al escribir en "Destino" con la librería `qrcode` (400 px, margen 2) |
 | Normalización de URL | En el tipo "Enlace URL", un dominio sin protocolo (`ejemplo.com`) recibe `https://` (`normalizeQrInput`) |
-| Errores visibles | Campo vacío o texto que excede la capacidad del QR muestran un mensaje con `role="alert"` y un toast (`sonner`) |
+| Errores visibles | Un texto que excede la capacidad del QR muestra un mensaje con `role="alert"` y un toast (`sonner`); el detalle sale en inglés, tal como lo devuelve la librería. El campo vacío no muestra error (ver limitaciones) |
 | Selector de tipo | Enlace URL, Redes Sociales, Correo y Ubicación: **solo cambia la etiqueta y la normalización de URL**; los cuatro usan el mismo texto libre |
 | Color | 4 colores predefinidos (negro azulado, índigo, rosa, verde esmeralda) aplicados a la vista previa y al PNG |
 | Logo | Se sube una imagen que se superpone en la **vista previa**; no se incrusta en el PNG (la interfaz lo avisa) |
@@ -128,6 +139,8 @@ subido se lee como data URL local y no se envía a ningún servidor.
 
 ## 🚧 Lo que todavía no existe
 
+- **Aviso de campo vacío:** al borrar el destino no aparece ningún mensaje; se queda en pantalla el QR anterior y se puede seguir descargando.
+- **Página `/ayuda`:** describe la generación masiva por CSV como si funcionara y habla de un PNG «transparente», pero el PNG lleva fondo blanco.
 - **Escáner por webcam:** la pestaña es un marcador ("Permitir Cámara (próximamente)", botón deshabilitado).
 - **Generación masiva CSV:** también un marcador deshabilitado.
 - **Exportar SVG / PDF:** botones deshabilitados "próximamente"; solo hay PNG.
