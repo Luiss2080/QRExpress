@@ -1,4 +1,3 @@
-import { TIPOS_QR } from '../configuracion/constantes.js';
 
 export function formatearDatosQR(tipo, datosCrudos) {
     switch (tipo) {
