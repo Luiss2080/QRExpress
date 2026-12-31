@@ -1,42 +1,23 @@
-# Manual de Uso: QR Pro Ultimate
+# Manual de uso de QRExpress
 
-Bienvenido a la documentación oficial de **QR Pro Ultimate**, la herramienta de nivel empresarial para generación de códigos QR, procesamientos masivos y escaneo inteligente.
+## 1. Generar un código (sin cuenta)
+En la portada elige el tipo (enlace, WhatsApp, Wi-Fi, correo o texto), escribe el dato, elige colores y descarga el PNG. Todo se genera en tu navegador.
 
-## 1. Generador Individual
+## 2. Ingresar al panel
+Entra en **Ingresar** con tu correo y clave. Si la olvidaste, usa **Recuperar clave**: se genera un enlace de un solo uso.
+> Mientras el sistema no tenga correo (SMTP) configurado, ese enlace solo aparece en pantalla en el entorno de desarrollo.
 
-La herramienta principal te permite crear códigos QR dinámicos y estáticos al instante.
+## 3. Roles
+- **Administrador:** todo, incluidos usuarios, pagos y ajustes.
+- **Editor:** crea y edita códigos y campañas, atiende consultas.
+- **Lector:** solo mira códigos, campañas, escaneos y consultas.
 
-### Pasos:
-1. Abre la pestaña **Individual**.
-2. **Selecciona el Tipo**:
-   - *URL*: Para páginas web estándar.
-   - *Redes Sociales*: Plantillas pre-diseñadas (YouTube, Instagram).
-   - *Correo/Ubicación*: Funciones nativas de móviles.
-3. **Ingresa los Datos**: Escribe tu URL en el campo principal. Verás que la vista previa se actualiza automáticamente.
-4. **Personalización Visual**: Usa los selectores de color para adaptar el QR a la identidad visual de tu marca.
-5. **Exportación**: Haz clic en *Descargar PNG* para obtener la imagen en alta calidad lista para impresión o redes sociales.
+## 4. Módulos
+- **Códigos:** crea, pausa y cambia el destino. En **Ver** está el QR con descarga en PNG y SVG.
+- **Campañas:** agrupa códigos por promoción o evento.
+- **Escaneos:** registro de solo lectura (dispositivo, sistema, ciudad).
+- **Consultas:** responde y marca el estado.
+- **Pagos simulados:** cobros de práctica; no mueven dinero real.
+- **Usuarios y Ajustes:** equipo, datos de la marca, contacto y las cinco redes (una red sin enlace no se muestra).
 
-## 2. Generación Masiva (CSV)
-
-Diseñado para procesar cientos de QRs sin colgar tu computadora (procesamiento asíncrono).
-
-### Pasos:
-1. Dirígete a la pestaña **Generación Masiva**.
-2. Asegúrate de tener un archivo `.csv` con tus URLs/textos (un elemento por línea).
-3. Sube el archivo arrastrándolo o haciendo clic en el botón de subida.
-4. Espera a que el Web Worker termine. Obtendrás un archivo `.zip` comprimido con todas las imágenes numeradas.
-
-## 3. Escáner Web
-¿Necesitas leer un QR físico? Tu PC o móvil sirve como escáner nativo.
-
-### Pasos:
-1. Ve a la pestaña **Escáner Web**.
-2. Otorga los permisos de cámara que te pedirá el navegador.
-3. Apunta tu lente al código QR; una vez decodificado, el resultado aparecerá en pantalla.
-
----
-
-> [!TIP]
-> **Modo Oscuro**: La aplicación respeta el tema de tu sistema operativo para no cansar tu vista en entornos de baja iluminación.
-
-*(Este manual se actualiza constantemente conforme se añaden nuevas funciones SaaS al ecosistema).*
+Atajos: **Ctrl K** abre el buscador de módulos; **Escape** cierra solo la ventana de encima.
