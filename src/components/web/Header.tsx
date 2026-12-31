@@ -83,6 +83,15 @@ export function Header() {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-2 flex items-center justify-between gap-4 rounded-2xl border-t border-menta/15 bg-linear-to-r from-menta/10 via-white/3 to-fucsia/10 px-4 py-3">
+                    <p className="flex items-center gap-2.5 text-left text-xs text-white/80">
+                      <span aria-hidden="true" className="size-2 shrink-0 animate-pulso rounded-full bg-menta" />
+                      Todos los tipos se crean gratis desde la portada.
+                    </p>
+                    <Link href="/#generador" onClick={() => setMega(false)} className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-fucsia px-4 text-xs font-extrabold transition hover:bg-fucsia-claro">
+                      <QrCode className="size-3.5" aria-hidden="true" /> Crear QR
+                    </Link>
+                  </div>
                 </div>
               </div>
             )}
