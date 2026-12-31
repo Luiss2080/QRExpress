@@ -4,11 +4,11 @@ export type CampoAjuste = { clave: string; etiqueta: string; tipo: "texto" | "co
 export const CAMPOS_MARCA: CampoAjuste[] = [
   { clave: "nombre_negocio", etiqueta: "Nombre del negocio", tipo: "texto", max: 80, requerido: true },
   { clave: "horario", etiqueta: "Horario de atención", tipo: "texto", max: 120 },
+  { clave: "direccion", etiqueta: "Dirección", tipo: "texto", max: 200 },
 ];
 export const CAMPOS_CONTACTO: CampoAjuste[] = [
   { clave: "correo_contacto", etiqueta: "Correo de contacto", tipo: "correo", max: 160, requerido: true },
   { clave: "whatsapp_numero", etiqueta: "WhatsApp (con código de país)", tipo: "telefono", max: 20, requerido: true, ayuda: "Solo números, por ejemplo 59175522261." },
-  { clave: "direccion", etiqueta: "Dirección", tipo: "texto", max: 200 },
 ];
 export const CAMPOS_REDES: CampoAjuste[] = [
   { clave: "red_tiktok", etiqueta: "TikTok", tipo: "url", max: 300 },
