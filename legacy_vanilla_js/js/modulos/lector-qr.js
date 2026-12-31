@@ -40,7 +40,7 @@ export class LectorQR {
                 { facingMode: "environment" }, 
                 config,
                 (textoLeido) => this.alLeerExito(textoLeido),
-                (mensajeError) => { /* Ignorar errores de frame vacío */ }
+                () => { /* Ignorar errores de frame vacío */ }
             );
             
             this.enEscaneo = true;
