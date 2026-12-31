@@ -18,12 +18,12 @@ export function Planes() {
             <h3 className="text-2xl font-extrabold">{p.nombre}</h3>
             <p className="mt-3 font-titulo text-5xl font-extrabold whitespace-nowrap text-menta">{p.precio}</p>
             <p className="text-sm text-white/75">{p.nota}</p>
-            <ul className="mt-6 w-full space-y-2.5 text-left">
+            <ul className="mt-6 mb-7 w-full space-y-2.5 text-left">
               {[p.codigos, p.escaneos, ...p.extras].map((t) => (
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 size-5 shrink-0 text-menta" aria-hidden="true" /> {t}</li>
               ))}
             </ul>
-            <Link href="/login" className={`mt-7 flex h-12 w-full items-center justify-center rounded-xl font-extrabold transition hover:-translate-y-0.5 ${p.destacado ? "bg-fucsia hover:bg-fucsia-claro" : "border-2 border-menta text-menta hover:bg-menta hover:text-grafito"}`}>
+            <Link href="/login" className={`mt-auto flex h-12 w-full items-center justify-center rounded-xl font-extrabold transition hover:-translate-y-0.5 ${p.destacado ? "bg-fucsia hover:bg-fucsia-claro" : "border-2 border-menta text-menta hover:bg-menta hover:text-grafito"}`}>
               Elegir {p.nombre}
             </Link>
           </article>
