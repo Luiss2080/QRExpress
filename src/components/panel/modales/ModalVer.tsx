@@ -21,7 +21,7 @@ export function ModalVer({ ui, fila, puedeEditar, puedeBorrar, alCerrar, alEdita
     let vivo = true;
     fetch(`/api/panel/escaneos?codigo=${fila.id}&porPagina=5`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((j: { filas: Fila[] } | null) => { if (vivo && j) setRecientes(j.filas.map((x) => ({ texto: `${x.ciudad} · ${etiqueta(x.dispositivo)}`, valor: fechaHora(x.fecha) }))); })
+      .then((j: { filas: Fila[] } | null) => { if (vivo && j) setRecientes(j.filas.map((x) => ({ texto: `${etiqueta(x.dispositivo)} · ${x.sistema}`, valor: fechaHora(x.fecha) }))); })
       .catch(() => undefined);
     return () => { vivo = false; };
   }, [ui.modulo, fila.id]);
