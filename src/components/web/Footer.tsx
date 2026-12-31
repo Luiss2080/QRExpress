@@ -75,7 +75,7 @@ export function Footer({ redes, direccion, horario, whatsapp }: Datos) {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-xs text-white/65">
-          <p className="w-full text-balance sm:w-auto">© {new Date().getFullYear()} QRExpress · Santa Cruz de la Sierra, Bolivia · Los cobros del panel de demostración son simulados.</p>
+          <p className="w-full text-balance text-center sm:w-auto">© {new Date().getFullYear()} QRExpress · Santa Cruz de la Sierra, Bolivia · Los cobros del panel de demostración son simulados.</p>
           <Link href="/creditos" className="py-2 font-bold hover:text-menta">Créditos de fotos</Link>
           <VolverArriba />
         </div>
