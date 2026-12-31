@@ -1,6 +1,6 @@
 /** Mosaico de módulos que se encienden por turnos: la metáfora de la cuadrícula QR como fondo del acceso. */
 export function EscenaModulos() {
-  const celdas = Array.from({ length: 12 * 9 }, (_, i) => i);
+  const celdas = Array.from({ length: 12 * 20 }, (_, i) => i);
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 grid grid-cols-12 content-center gap-1.5 p-3 opacity-60">
       {celdas.map((i) => {
