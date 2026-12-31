@@ -22,7 +22,7 @@ export function GraficosInicio({ resumen }: { resumen: Resumen }) {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <Tarjeta titulo="Escaneos por día" texto="Los últimos 30 días, de todos tus códigos." className="lg:col-span-2">
-        <div className="h-64" role="img" aria-label="Gráfico de área con los escaneos de los últimos 30 días">
+        <div className="h-full min-h-72" role="img" aria-label="Gráfico de área con los escaneos de los últimos 30 días">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={resumen.serie} margin={{ left: -18, right: 8, top: 8 }}>
               <defs>
