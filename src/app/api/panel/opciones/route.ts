@@ -5,6 +5,7 @@ import { sesionActual } from "@/server/sesion";
 const CONSULTAS: Record<string, string> = {
   campanas: "SELECT id, nombre FROM campanas ORDER BY nombre",
   usuarios: "SELECT id, nombre FROM usuarios WHERE estado = 'activo' ORDER BY nombre",
+  ciudades: "SELECT DISTINCT ciudad AS id, ciudad AS nombre FROM escaneos ORDER BY ciudad",
   planes: "SELECT id, CONCAT(nombre, ' · Bs ', precio_bs) AS nombre FROM planes ORDER BY precio_bs",
 };
 
