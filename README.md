@@ -123,21 +123,25 @@ real) y cálculo de porcentajes del dashboard. Las páginas de React no tienen t
 
 ## 🔒 Seguridad
 
-No hay backend, autenticación ni almacenamiento: lo que escribes no sale del navegador. El logo
-subido se lee como data URL local y no se envía a ningún servidor.
+- Sesión firmada con `SESSION_SECRET`; claves con hash; permisos por rol (administrador, editor, lector) comprobados en cada ruta de la API.
+- Las cuentas de acceso rápido del login solo existen en desarrollo y salen de variables de entorno (`DEV_*`).
+- **Recuperación de clave:** el sistema aún no envía correos (no hay SMTP). Sin SMTP, el enlace de restablecimiento **solo se muestra en pantalla en desarrollo**; en producción no se muestra y hay que configurar un servidor de correo.
+- Los cobros del panel son **simulados**: no se mueve dinero real.
+
+## 🧭 Panel y API
+
+- Módulos: Inicio, Códigos, Campañas, Escaneos, Consultas, Pagos simulados, Usuarios y Ajustes (marca, contacto y las cinco redes).
+- Cada módulo: cifras, filtros, pestañas con conteo, tabla, paginación y modales de ver, crear, editar y borrar (con confirmación propia).
+- El QR de cada código apunta a `/q/<slug>`: registra el escaneo (dispositivo y sistema por User-Agent) y redirige al destino vigente. La ciudad solo se conoce si el hosting envía `x-vercel-ip-city`; si no, se guarda la ciudad por defecto.
+- Pruebas: `npm test` (unitarias), `npm run api:probar` (rutas con los tres roles, con el servidor en marcha y `BASE_URL`).
+- Fotos: Wikimedia Commons con licencia CC BY-SA 4.0 y crédito visible (`src/data/fotos.ts`).
 
 ## 🚧 Lo que todavía no existe
 
-- **Escáner por webcam:** la pestaña es un marcador ("Permitir Cámara (próximamente)", botón deshabilitado).
-- **Generación masiva CSV:** también un marcador deshabilitado.
-- **Exportar SVG / PDF:** botones deshabilitados "próximamente"; solo hay PNG.
-- **Logo en el PNG descargado:** solo aparece en la vista previa.
-- **Tipos de contenido reales** (`mailto:`, `geo:`, vCard, plantillas de redes): hoy es texto libre.
-- **Nivel de corrección de errores:** el desplegable de "Ajustes avanzados" no está conectado a la generación.
-- **Modo oscuro:** `globals.css` define estilos `.dark`, pero no hay interruptor ni `next-themes`.
-- **Analíticas reales, QR dinámicos, historial, cuentas:** el panel usa datos fijos; los botones "Ingresar" y "Prueba Pro" no hacen nada.
-- **Textos que exageran:** el subtítulo de la portada y `docs/MANUAL_DE_USO.md` (aún titulado "QR Pro Ultimate") describen funciones que no están implementadas; `docs/sdd/spec.md` es el plan, no el estado.
-- `legacy_vanilla_js/` es histórico: sus afirmaciones no están re-verificadas.
+- Envío real de correos (SMTP) y pasarela de pago real.
+- Escáner por webcam y generación masiva por CSV.
+- Modo oscuro con interruptor.
+- `legacy_vanilla_js/` es histórico y no está verificado.
 
 ## 📄 Licencia
 
