@@ -1,36 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "QRExpress",
-  description: "Generador de códigos QR en tiempo real, construido con Next.js.",
-  icons: {
-    icon: '/icon',
-  },
+  title: { default: "QRExpress | Códigos QR dinámicos para negocios de Bolivia", template: "%s | QRExpress" },
+  description:
+    "Crea códigos QR que puedes cambiar sin volver a imprimir, mide cuántas personas los escanean y ordénalos por campañas. Hecho en Santa Cruz de la Sierra.",
+  icons: { icon: "/icon" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body className="min-h-full flex flex-col">
+    <html lang="es" className="antialiased">
+      <body className="flex min-h-dvh flex-col">
         {children}
-        <Toaster position="bottom-right" richColors />
+        <Toaster position="bottom-center" theme="dark" richColors />
       </body>
     </html>
   );
