@@ -12,7 +12,7 @@ export function CabeceraPagina({ grupo, titulo, resalte, etiqueta, texto, icono:
         <ChevronRight className="size-4" aria-hidden="true" />
         <span>{grupo}</span>
         <ChevronRight className="size-4" aria-hidden="true" />
-        <b className="text-grafito">{titulo}</b>
+        <b className="text-grafito">{titulo} {resalte}</b>
       </nav>
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-fucsia to-fucsia-hondo text-white shadow-lg shadow-fucsia/30">
