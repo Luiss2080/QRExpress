@@ -34,14 +34,16 @@ export function BuscadorModulos({ rol }: { rol: Rol }) {
   }, []);
   useEffect(() => {
     if (abierto) entrada.current?.focus();
-    else {
-      setQ("");
-      setSel(0);
-    }
   }, [abierto]);
 
-  const ir = (href: string) => {
+  const cerrar = () => {
     setAbierto(false);
+    setQ("");
+    setSel(0);
+  };
+
+  const ir = (href: string) => {
+    cerrar();
     router.push(href);
   };
 
@@ -54,10 +56,10 @@ export function BuscadorModulos({ rol }: { rol: Rol }) {
       </button>
       <button onClick={() => setAbierto(true)} aria-label="Buscar módulo" className="flex size-11 items-center justify-center rounded-xl border border-grafito/15 sm:hidden"><Search className="size-5" aria-hidden="true" /></button>
       {abierto && (
-        <div className="fixed inset-0 z-[60] flex items-start justify-center bg-grafito/60 p-4 pt-[12vh] backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && setAbierto(false)}>
+        <div className="fixed inset-0 z-[60] flex items-start justify-center bg-grafito/60 p-4 pt-[12vh] backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && cerrar()}>
           <div role="dialog" aria-modal="true" aria-label="Buscar módulo" className="w-full max-w-lg animate-abrir overflow-hidden rounded-3xl bg-white shadow-2xl"
             onKeyDown={(e) => {
-              if (e.key === "Escape") { e.stopPropagation(); setAbierto(false); }
+              if (e.key === "Escape") { e.stopPropagation(); cerrar(); }
               if (e.key === "ArrowDown") { e.preventDefault(); setSel((s) => Math.min(items.length - 1, s + 1)); }
               if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => Math.max(0, s - 1)); }
               if (e.key === "Enter" && items[sel]) ir(items[sel].href);

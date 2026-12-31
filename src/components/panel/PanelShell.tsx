@@ -26,12 +26,14 @@ export function PanelShell({ usuario, conteos, children }: Props) {
   const [ahora, setAhora] = useState<Date | null>(null);
 
   useEffect(() => {
+    // Lectura única de datos del navegador tras la hidratación.
+    /* eslint-disable react-hooks/set-state-in-effect */
     setPlegado(localStorage.getItem("qr-sidebar") === "plegado");
     setAhora(new Date());
+    /* eslint-enable react-hooks/set-state-in-effect */
     const id = setInterval(() => setAhora(new Date()), 30_000);
     return () => clearInterval(id);
   }, []);
-  useEffect(() => setMovil(false), [ruta]);
   useEffect(() => {
     const alTeclear = (e: KeyboardEvent) => e.key === "Escape" && setPerfil(false);
     document.addEventListener("keydown", alTeclear);
@@ -85,7 +87,7 @@ export function PanelShell({ usuario, conteos, children }: Props) {
                     const on = activo(ruta, i.href);
                     const n = i.conteo ? conteos[i.conteo] : undefined;
                     return (
-                      <Link key={i.href} href={i.href} title={i.texto} aria-current={on ? "page" : undefined} className={`group relative flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${on ? "bg-menta text-grafito" : "text-white/85 hover:bg-white/8 hover:text-white"}`}>
+                      <Link key={i.href} href={i.href} onClick={() => setMovil(false)} title={i.texto} aria-current={on ? "page" : undefined} className={`group relative flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${on ? "bg-menta text-grafito" : "text-white/85 hover:bg-white/8 hover:text-white"}`}>
                         <i.icono className="size-5 shrink-0 transition group-hover:scale-110" aria-hidden="true" />
                         <span className={`flex-1 ${plegado ? "lg:hidden" : ""}`}>{i.texto}</span>
                         {n !== undefined && <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${on ? "bg-grafito text-menta" : "bg-white/12"} ${plegado ? "lg:hidden" : ""}`}>{n}</span>}
