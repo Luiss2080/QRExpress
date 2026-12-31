@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className="antialiased">
+    <html lang="es" className="antialiased" data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         {children}
         <Toaster position="bottom-center" theme="dark" richColors />
