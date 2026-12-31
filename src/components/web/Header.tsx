@@ -1,19 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, LogIn, Menu, QrCode, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, QrCode, UserRound, X } from "lucide-react";
 import { Logo } from "@/components/marca/Logo";
-import { MEGA_CODIGOS, MENU_PRINCIPAL } from "@/data/navegacion";
+import { MENUS_HEADER } from "@/data/navegacion";
+import { MenuCuenta } from "./cabecera/MenuCuenta";
+import { MenuMovil } from "./cabecera/MenuMovil";
+import { PanelMenu } from "./cabecera/PanelMenu";
+import { abrirWhatsApp } from "./eventos";
 
 const CIERRE_MS = 160;
+const ENLACES = [
+  { nombre: "Planes", href: "/#planes" },
+  { nombre: "Preguntas", href: "/#preguntas" },
+];
 
-export function Header() {
-  const [abierto, setAbierto] = useState(false);
-  const [mega, setMega] = useState(false);
+type Datos = { whatsapp: string; horario: string; direccion: string };
+
+export function Header({ whatsapp, horario, direccion }: Datos) {
+  const [movil, setMovil] = useState(false);
+  const [abierto, setAbierto] = useState<string | null>(null);
+  const [flecha, setFlecha] = useState(0);
   const [bajo, setBajo] = useState(false);
+  const pathname = usePathname();
+  const [ruta, setRuta] = useState(pathname);
+  // Al cambiar de página se cierra todo.
+  if (ruta !== pathname) { setRuta(pathname); setAbierto(null); setMovil(false); }
   const temporizador = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const boton = useRef<HTMLButtonElement>(null);
+  const barra = useRef<HTMLElement>(null);
+  const botones = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const abrir = useCallback((id: string) => {
+    clearTimeout(temporizador.current);
+    const b = botones.current[id]?.getBoundingClientRect();
+    const h = barra.current?.getBoundingClientRect();
+    if (b && h) setFlecha(Math.round(b.left + b.width / 2 - (h.left + h.width / 2)));
+    setAbierto(id);
+  }, []);
+  const cerrarConRetraso = () => {
+    clearTimeout(temporizador.current);
+    temporizador.current = setTimeout(() => setAbierto(null), CIERRE_MS);
+  };
+  const cerrarYa = () => { clearTimeout(temporizador.current); setAbierto(null); };
 
   useEffect(() => {
     const alDesplazar = () => setBajo(window.scrollY > 40);
@@ -22,126 +52,95 @@ export function Header() {
     return () => window.removeEventListener("scroll", alDesplazar);
   }, []);
 
+
+  // El menú móvil bloquea el fondo y devuelve el foco al botón al cerrarse.
   useEffect(() => {
+    document.body.classList.toggle("overflow-hidden", movil);
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [movil]);
+
+  useEffect(() => {
+    if (!abierto && !movil) return;
     const alTeclear = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (mega) {
-        setMega(false);
-        boton.current?.focus();
-      } else setAbierto(false);
+      if (abierto) { botones.current[abierto]?.focus(); cerrarYa(); } else setMovil(false);
     };
     document.addEventListener("keydown", alTeclear);
     return () => document.removeEventListener("keydown", alTeclear);
-  }, [mega]);
+  }, [abierto, movil]);
 
   useEffect(() => () => clearTimeout(temporizador.current), []);
 
-  const abrirMega = () => {
-    clearTimeout(temporizador.current);
-    setMega(true);
-  };
-  const cerrarMega = () => {
-    clearTimeout(temporizador.current);
-    temporizador.current = setTimeout(() => setMega(false), CIERRE_MS);
-  };
+  const boton = "relative flex h-11 items-center gap-1 px-3 text-sm font-bold whitespace-nowrap transition-colors";
+  const menuActivo = MENUS_HEADER.find((m) => m.id === abierto);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition duration-300 ${bajo || abierto ? "border-b border-white/10 bg-grafito/90 shadow-lg shadow-black/30 backdrop-blur-lg" : "bg-transparent"}`}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem]">
-        <Link href="/" aria-label="QRExpress, inicio">
+    <>
+    <header ref={barra} className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${bajo || movil ? "border-b border-white/10 bg-grafito/90 shadow-lg shadow-black/30 backdrop-blur-lg" : "bg-transparent"}`}>
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 ${bajo ? "h-14" : "h-16 lg:h-[4.5rem]"}`}>
+        <Link href="/" aria-label="QRExpress, inicio" onClick={() => setMovil(false)} className="transition hover:scale-[1.03]">
           <Logo />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
-          <div className="relative" onMouseEnter={abrirMega} onMouseLeave={cerrarMega}>
-            <button
-              ref={boton}
-              aria-expanded={mega}
-              aria-haspopup="true"
-              onClick={() => setMega((v) => !v)}
-              className="flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-bold text-white/90 transition hover:bg-white/10 hover:text-white"
-            >
-              Códigos
-              <ChevronDown className={`size-4 transition ${mega ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
-            {mega && (
-              <div className="absolute top-full left-1/2 w-[34rem] -translate-x-1/2 pt-3 animate-abrir">
-                <div className="relative rounded-3xl border border-white/15 bg-grafito-2 p-3 shadow-2xl shadow-black/60">
-                  <span aria-hidden="true" className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-t border-l border-white/15 bg-grafito-2" />
-                  <ul className="grid grid-cols-2 gap-1.5">
-                    {MEGA_CODIGOS.map(({ nombre, texto, href, icono: Icono }, i) => (
-                      <li key={nombre} className={i === 4 ? "col-span-2" : ""}>
-                        <Link href={href} onClick={() => setMega(false)} className="group flex items-center gap-3 rounded-2xl p-3 transition hover:bg-white/8">
-                          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-menta/15 text-menta transition group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-menta group-hover:text-grafito">
-                            <Icono className="size-5" aria-hidden="true" />
-                          </span>
-                          <span>
-                            <span className="block text-sm font-extrabold text-white">{nombre}</span>
-                            <span className="block text-xs text-white/70">{texto}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-2 flex items-center justify-between gap-4 rounded-2xl border-t border-menta/15 bg-linear-to-r from-menta/10 via-white/3 to-fucsia/10 px-4 py-3">
-                    <p className="flex items-center gap-2.5 text-left text-xs text-white/80">
-                      <span aria-hidden="true" className="size-2 shrink-0 animate-pulso rounded-full bg-menta" />
-                      Todos los tipos se crean gratis desde la portada.
-                    </p>
-                    <Link href="/#generador" onClick={() => setMega(false)} className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-fucsia px-4 text-xs font-extrabold transition hover:bg-fucsia-claro">
-                      <QrCode className="size-3.5" aria-hidden="true" /> Crear QR
-                    </Link>
-                  </div>
-                </div>
+        <nav aria-label="Principal" className="hidden items-center lg:flex">
+          {MENUS_HEADER.map((m) => {
+            const activo = abierto === m.id;
+            return (
+              <div key={m.id} onMouseEnter={() => abrir(m.id)} onMouseLeave={cerrarConRetraso}>
+                <button
+                  ref={(n) => { botones.current[m.id] = n; }}
+                  type="button"
+                  aria-expanded={activo}
+                  aria-controls={`menu-${m.id}`}
+                  onClick={() => (activo ? cerrarYa() : abrir(m.id))}
+                  className={`${boton} ${activo ? "text-white" : "text-white/85 hover:text-white"}`}
+                >
+                  {m.etiqueta}
+                  <ChevronDown className={`size-3.5 transition duration-300 ${activo ? "rotate-180 text-menta" : ""}`} aria-hidden="true" />
+                  <span aria-hidden="true" className={`absolute inset-x-3 bottom-1 h-0.5 origin-left rounded-full bg-menta transition duration-300 ${activo ? "scale-x-100" : "scale-x-0"}`} />
+                </button>
               </div>
-            )}
-          </div>
-          {MENU_PRINCIPAL.map((m) => (
-            <Link key={m.nombre} href={m.href} className="flex h-11 items-center rounded-full px-4 text-sm font-bold text-white/90 transition hover:bg-white/10 hover:text-white">
-              {m.nombre}
-            </Link>
+            );
+          })}
+          {ENLACES.map((e) => (
+            <Link key={e.nombre} href={e.href} className={`${boton} text-white/85 hover:text-white`}>{e.nombre}</Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/login" className="hidden h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-bold transition hover:border-menta hover:text-menta sm:flex">
-            <LogIn className="size-4" aria-hidden="true" />
-            Ingresar
-          </Link>
-          <Link href="/#generador" className="hidden h-11 items-center gap-2 rounded-full bg-fucsia px-5 text-sm font-extrabold text-white shadow-lg shadow-fucsia/30 transition hover:-translate-y-0.5 hover:bg-fucsia-claro md:flex">
-            <QrCode className="size-4" aria-hidden="true" />
+          <div className="hidden sm:block" onMouseEnter={() => abrir("cuenta")} onMouseLeave={cerrarConRetraso}>
+            <button
+              ref={(n) => { botones.current.cuenta = n; }}
+              type="button"
+              aria-expanded={abierto === "cuenta"}
+              aria-controls="menu-cuenta"
+              aria-label="Mi cuenta: ingresar o crear un código"
+              onClick={() => (abierto === "cuenta" ? cerrarYa() : abrir("cuenta"))}
+              className={`flex size-11 items-center justify-center rounded-full border transition hover:scale-105 ${abierto === "cuenta" ? "border-menta bg-menta/10 text-menta" : "border-white/25 text-white/90 hover:border-menta/70 hover:text-menta"}`}
+            >
+              <UserRound className="size-5" aria-hidden="true" />
+            </button>
+          </div>
+          <Link href="/#generador" className="group relative hidden h-11 items-center gap-2 overflow-hidden rounded-full bg-fucsia px-5 text-sm font-extrabold text-white shadow-lg shadow-fucsia/30 transition hover:-translate-y-0.5 hover:bg-fucsia-claro md:flex">
+            <QrCode className="size-4 transition group-hover:-rotate-12 group-hover:scale-110" aria-hidden="true" />
             Crear QR
+            <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent transition duration-700 group-hover:translate-x-full" />
           </Link>
-          <button
-            onClick={() => setAbierto((v) => !v)}
-            aria-expanded={abierto}
-            aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-            className="flex size-11 items-center justify-center rounded-full border border-white/25 lg:hidden"
-          >
-            {abierto ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+          <button type="button" onClick={() => setMovil((v) => !v)} aria-expanded={movil} aria-controls="menu-movil" aria-label={movil ? "Cerrar menú" : "Abrir menú"} className="flex size-11 items-center justify-center rounded-full border border-white/25 transition active:scale-95 lg:hidden">
+            {movil ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {abierto && (
-        <nav aria-label="Menú móvil" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-grafito px-4 pt-3 pb-6 lg:hidden">
-          <ul className="space-y-1.5 text-center">
-            {[...MEGA_CODIGOS.slice(0, 2).map((m) => ({ nombre: m.nombre, href: m.href })), ...MENU_PRINCIPAL, { nombre: "Ingresar al panel", href: "/login" }].map((m) => (
-              <li key={m.nombre}>
-                <Link href={m.href} onClick={() => setAbierto(false)} className="flex h-12 items-center justify-center rounded-xl bg-white/6 font-bold hover:bg-white/12">
-                  {m.nombre}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/#generador" onClick={() => setAbierto(false)} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-fucsia font-extrabold">
-                <QrCode className="size-4" aria-hidden="true" />
-                Crear mi QR
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      )}
+      <div className="hidden lg:block">
+        {menuActivo && (
+          <PanelMenu menu={menuActivo} flecha={flecha} whatsapp={whatsapp} horario={horario} direccion={direccion} alEntrar={() => abrir(menuActivo.id)} alSalir={cerrarConRetraso} alElegir={cerrarYa} alAbrirWhatsApp={() => { cerrarYa(); abrirWhatsApp(); }} />
+        )}
+        {abierto === "cuenta" && <MenuCuenta flecha={flecha} alEntrar={() => abrir("cuenta")} alSalir={cerrarConRetraso} alElegir={cerrarYa} />}
+      </div>
     </header>
+    {/* Fuera de la cabecera: su desenfoque haría que el menú no cubriera la pantalla. */}
+    <MenuMovil abierto={movil} cerrar={() => setMovil(false)} />
+    </>
   );
 }
