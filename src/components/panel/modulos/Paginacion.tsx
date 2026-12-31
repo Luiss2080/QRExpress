@@ -14,7 +14,8 @@ function paginas(actual: number, ultima: number): (number | "…")[] {
   return sal;
 }
 
-const base = "flex size-10 items-center justify-center rounded-xl border border-grafito/15 bg-white text-sm font-bold transition hover:border-fucsia hover:text-fucsia disabled:pointer-events-none disabled:opacity-40";
+const base = "flex size-10 items-center justify-center rounded-xl border text-sm font-bold transition disabled:pointer-events-none disabled:opacity-40";
+const reposo = "border-grafito/15 bg-white hover:border-fucsia hover:text-fucsia";
 
 /** Paginación completa y centrada, con total de registros. */
 export function Paginacion({ pagina, total, porPagina, alCambiar }: Props) {
@@ -25,15 +26,15 @@ export function Paginacion({ pagina, total, porPagina, alCambiar }: Props) {
     <nav aria-label="Paginación" className="flex flex-col items-center gap-3 border-t border-grafito/10 px-4 py-4">
       <p className="text-sm text-grafito/75">Mostrando <b>{desde}–{hasta}</b> de <b>{total.toLocaleString("es-BO")}</b> registros</p>
       <div className="flex flex-wrap items-center justify-center gap-1.5">
-        <button type="button" className={base} disabled={pagina <= 1} onClick={() => alCambiar(1)} aria-label="Primera página"><ChevronsLeft className="size-4" aria-hidden="true" /></button>
-        <button type="button" className={base} disabled={pagina <= 1} onClick={() => alCambiar(pagina - 1)} aria-label="Página anterior"><ChevronLeft className="size-4" aria-hidden="true" /></button>
+        <button type="button" className={`${base} ${reposo}`} disabled={pagina <= 1} onClick={() => alCambiar(1)} aria-label="Primera página"><ChevronsLeft className="size-4" aria-hidden="true" /></button>
+        <button type="button" className={`${base} ${reposo}`} disabled={pagina <= 1} onClick={() => alCambiar(pagina - 1)} aria-label="Página anterior"><ChevronLeft className="size-4" aria-hidden="true" /></button>
         {paginas(pagina, ultima).map((p, i) =>
           p === "…" ? <span key={`e${i}`} className="px-1 text-grafito/50" aria-hidden="true">…</span> : (
             <button key={p} type="button" onClick={() => alCambiar(p)} aria-current={p === pagina ? "page" : undefined}
-              className={`${base} ${p === pagina ? "border-fucsia bg-fucsia text-white hover:text-white" : ""}`}>{p}</button>
+              className={`${base} ${p === pagina ? "border-fucsia bg-fucsia text-white" : reposo}`}>{p}</button>
           ))}
-        <button type="button" className={base} disabled={pagina >= ultima} onClick={() => alCambiar(pagina + 1)} aria-label="Página siguiente"><ChevronRight className="size-4" aria-hidden="true" /></button>
-        <button type="button" className={base} disabled={pagina >= ultima} onClick={() => alCambiar(ultima)} aria-label="Última página"><ChevronsRight className="size-4" aria-hidden="true" /></button>
+        <button type="button" className={`${base} ${reposo}`} disabled={pagina >= ultima} onClick={() => alCambiar(pagina + 1)} aria-label="Página siguiente"><ChevronRight className="size-4" aria-hidden="true" /></button>
+        <button type="button" className={`${base} ${reposo}`} disabled={pagina >= ultima} onClick={() => alCambiar(ultima)} aria-label="Última página"><ChevronsRight className="size-4" aria-hidden="true" /></button>
       </div>
     </nav>
   );
