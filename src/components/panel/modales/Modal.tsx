@@ -1,0 +1,57 @@
+"use client";
+
+import { useId } from "react";
+import { createPortal } from "react-dom";
+import { X, type LucideIcon } from "lucide-react";
+import { useModal } from "./pila";
+
+type Props = {
+  abierto: boolean; alCerrar: () => void; ocupado?: boolean;
+  titulo: string; subtitulo?: string; icono: LucideIcon;
+  /** Panel de color de la izquierda (resumen real del registro). */
+  panel: React.ReactNode;
+  children: React.ReactNode;
+  /** Botones del pie, siempre centrados. */
+  pie: React.ReactNode;
+  alEnviar?: () => void;
+  ancho?: "medio" | "ancho";
+};
+
+/** Armazón de los modales: dos columnas llenas, panel de color y contenido al lado, pie centrado. */
+export function Modal({ abierto, alCerrar, ocupado = false, titulo, subtitulo, icono: Icono, panel, children, pie, alEnviar, ancho = "ancho" }: Props) {
+  const idTitulo = useId();
+  const caja = useModal(abierto, alCerrar, ocupado);
+  if (!abierto) return null;
+  const Cuerpo = alEnviar ? "form" : "div";
+  return createPortal(
+    <div role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget && !ocupado) alCerrar(); }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-grafito/70 p-3 text-grafito backdrop-blur-sm sm:p-5">
+      <section ref={caja} role="dialog" aria-modal="true" aria-labelledby={idTitulo}
+        className={`animate-abrir flex max-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-white/20 md:flex-row ${ancho === "ancho" ? "max-w-5xl" : "max-w-3xl"}`}>
+        <aside className="relative shrink-0 overflow-hidden bg-linear-to-br from-grafito via-grafito-2 to-fucsia-hondo p-5 text-white md:w-80 md:overflow-y-auto md:p-6">
+          <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 size-40 rounded-full bg-fucsia/40 blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 size-40 rounded-full bg-menta/25 blur-2xl" />
+          <div className="relative">{panel}</div>
+        </aside>
+        <Cuerpo className="flex min-h-0 min-w-0 flex-1 flex-col" onSubmit={alEnviar ? (e: React.FormEvent) => { e.preventDefault(); if (!ocupado) alEnviar(); } : undefined}>
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-grafito/10 bg-linear-to-r from-white to-menta-pastel/60 px-5 py-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-fucsia-pastel text-fucsia"><Icono className="size-5" aria-hidden="true" /></span>
+              <div className="min-w-0">
+                <h2 id={idTitulo} className="line-clamp-2 break-words font-titulo text-lg font-extrabold">{titulo}</h2>
+                {subtitulo && <p className="mt-0.5 text-xs text-grafito/70">{subtitulo}</p>}
+              </div>
+            </div>
+            <button type="button" onClick={alCerrar} disabled={ocupado} aria-label="Cerrar" className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-grafito/15 hover:border-fucsia hover:text-fucsia disabled:opacity-50"><X className="size-4" aria-hidden="true" /></button>
+          </header>
+          <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6">{children}</div>
+          <footer className="flex shrink-0 flex-wrap items-center justify-center gap-3 border-t border-grafito/10 bg-grafito/4 px-5 py-4 sm:px-6">{pie}</footer>
+        </Cuerpo>
+      </section>
+    </div>,
+    document.body,
+  );
+}
+
+export const BOTON = "flex h-11 min-w-32 items-center justify-center gap-2 rounded-xl bg-fucsia px-5 text-sm font-extrabold text-white shadow-md shadow-fucsia/25 transition hover:bg-fucsia-hondo disabled:opacity-60";
+export const BOTON_SUAVE = "flex h-11 min-w-28 items-center justify-center gap-2 rounded-xl border border-grafito/20 bg-white px-5 text-sm font-bold transition hover:border-fucsia hover:text-fucsia disabled:opacity-50";
