@@ -13,7 +13,8 @@ export function validar(campos: CampoDef[], cuerpo: Record<string, unknown>, par
     if (vacio) {
       if (c.requerido && !(c.tipo === "clave" && parcial)) errores[c.nombre] = `${c.etiqueta} es obligatorio.`;
       else if (c.tipo === "bool") datos[c.nombre] = 0;
-      else if (c.tipo !== "clave") datos[c.nombre] = null;
+      else if (parcial && (c.tipo === "fecha" || c.tipo === "ref")) datos[c.nombre] = null;
+      else if (parcial && c.tipo === "texto") datos[c.nombre] = "";
       continue;
     }
     const v = typeof crudo === "string" ? crudo.trim() : crudo;

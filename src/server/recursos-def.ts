@@ -107,11 +107,13 @@ export const RECURSOS: Record<string, Recurso> = {
     ],
     cifras: `SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN estado='aprobado' THEN monto_bs END),0) AS aprobado,
       COALESCE(SUM(CASE WHEN estado='pendiente' THEN monto_bs END),0) AS pendiente, SUM(estado='rechazado') AS rechazados FROM pagos`,
-    antes: async (d) => {
+    antes: async (d, id) => {
       // El monto sale del plan elegido y la fecha del momento: no se escribe a mano.
-      const plan = await uno<{ precio_bs: number }>("SELECT precio_bs FROM planes WHERE id = ?", [d.plan_id]);
-      d.monto_bs = plan?.precio_bs ?? 0;
-      d.fecha ??= new Date().toISOString().slice(0, 19).replace("T", " ");
+      if (d.plan_id !== undefined) {
+        const plan = await uno<{ precio_bs: number }>("SELECT precio_bs FROM planes WHERE id = ?", [d.plan_id]);
+        d.monto_bs = plan?.precio_bs ?? 0;
+      }
+      if (id === null) d.fecha = new Date().toISOString().slice(0, 19).replace("T", " ");
       return d;
     },
   },
