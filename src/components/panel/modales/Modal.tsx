@@ -27,7 +27,7 @@ export function Modal({ abierto, alCerrar, ocupado = false, titulo, subtitulo, i
     <div role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget && !ocupado) alCerrar(); }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-grafito/70 p-3 text-grafito backdrop-blur-sm sm:p-5">
       <section ref={caja} role="dialog" aria-modal="true" aria-labelledby={idTitulo}
-        className={`animate-abrir flex max-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-white/20 md:flex-row ${ancho === "ancho" ? "max-w-5xl" : "max-w-3xl"}`}>
+        className={`animate-abrir flex max-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-y-auto rounded-3xl bg-white shadow-2xl ring-1 ring-white/20 md:flex-row md:overflow-hidden ${ancho === "ancho" ? "max-w-5xl" : "max-w-3xl"}`}>
         <aside className="relative shrink-0 overflow-hidden bg-linear-to-br from-grafito via-grafito-2 to-fucsia-hondo p-5 text-white md:w-80 md:overflow-y-auto md:p-6">
           <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 size-40 rounded-full bg-fucsia/40 blur-2xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 size-40 rounded-full bg-menta/25 blur-2xl" />
@@ -44,8 +44,8 @@ export function Modal({ abierto, alCerrar, ocupado = false, titulo, subtitulo, i
             </div>
             <button type="button" onClick={alCerrar} disabled={ocupado} aria-label="Cerrar" className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-grafito/15 hover:border-fucsia hover:text-fucsia disabled:opacity-50"><X className="size-4" aria-hidden="true" /></button>
           </header>
-          <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6">{children}</div>
-          <footer className="flex shrink-0 flex-wrap items-center justify-center gap-3 border-t border-grafito/10 bg-grafito/4 px-5 py-4 sm:px-6">{pie}</footer>
+          <div className="min-h-0 flex-1 p-5 sm:p-6 md:overflow-y-auto">{children}</div>
+          <footer className="sticky bottom-0 flex shrink-0 flex-wrap items-center justify-center gap-3 border-t border-grafito/10 bg-grafito/4 px-5 py-4 sm:px-6">{pie}</footer>
         </Cuerpo>
       </section>
     </div>,
