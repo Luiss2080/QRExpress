@@ -139,7 +139,7 @@ export function Generador() {
           </div>
         </fieldset>
 
-        <div className="rounded-2xl border border-white/15 bg-grafito/70 p-3.5" aria-live="polite">
+        <div className="mt-auto rounded-2xl border border-white/15 bg-grafito/70 p-3.5" aria-live="polite">
           <div className="flex items-center justify-between gap-2 text-sm font-bold">
             <span className="flex items-center gap-2">
               {legible.nivel === "excelente" || legible.nivel === "buena" ? <ShieldCheck className="size-4.5 text-menta" aria-hidden="true" /> : <TriangleAlert className="size-4.5 text-amber-300" aria-hidden="true" />}
