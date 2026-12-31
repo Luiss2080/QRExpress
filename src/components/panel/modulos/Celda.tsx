@@ -14,7 +14,7 @@ export function Celda({ columna, fila }: { columna: Columna; fila: Fila }) {
     case "etiqueta": return <span className="rounded-lg bg-grafito/6 px-2 py-1 text-xs font-bold whitespace-nowrap">{etiqueta(v)}</span>;
     default:
       return columna.principal
-        ? <b className="line-clamp-2 text-grafito">{String(v ?? "Sin nombre")}</b>
-        : <span className="line-clamp-2 text-grafito/85">{v ? String(v) : "Sin dato"}</span>;
+        ? <b className="block min-w-36 text-grafito">{String(v ?? "Sin nombre")}</b>
+        : <span className="block min-w-28 text-grafito/85">{v ? String(v) : "Sin dato"}</span>;
   }
 }
