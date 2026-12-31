@@ -1,5 +1,4 @@
-import { formatearDatosQR, obtenerDatosDeVisualizacion } from '../utilidades/formateadores.js';
-import { Validador } from '../utilidades/validador.js';
+import { formatearDatosQR } from '../utilidades/formateadores.js';
 
 export class ControladorUI {
     constructor(generadorQR, gestorHistorial) {
@@ -171,7 +170,7 @@ export class ControladorUI {
                     if (b) b.classList.remove('oculto');
                 });
                 
-            } catch (error) {
+            } catch {
                 this.mostrarError('Error generando el código QR.');
             }
         });
