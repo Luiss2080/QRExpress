@@ -18,7 +18,7 @@ const inicial = (ui: ModuloUI, fila: Fila | null): Record<string, string> =>
     if (c.tipo === "bool") return [c.nombre, fila ? (crudo ? "1" : "0") : "1"];
     if (c.tipo === "color") return [c.nombre, String(crudo || (c.nombre === "color_fondo" ? "#ffffff" : "#16181d"))];
     if (c.tipo === "fecha") return [c.nombre, crudo ? String(crudo).slice(0, 10) : ""];
-    if (c.tipo === "enum" && !fila) return [c.nombre, c.requerido ? "" : (c.opciones?.[0]?.[0] ?? "")];
+    if (c.tipo === "enum" && !fila) return [c.nombre, c.opciones?.[0]?.[0] ?? ""];
     return [c.nombre, crudo === null || crudo === undefined || c.tipo === "clave" ? "" : String(crudo)];
   }));
 
