@@ -6,7 +6,7 @@ import { LogoRed } from "@/components/ui/Redes";
 export function Cierre({ whatsapp }: { whatsapp: string }) {
   return (
     <section className="relative isolate overflow-hidden fondo-fucsia px-4 py-16 text-center sm:px-6 sm:py-20">
-      <Mascota className="mx-auto size-24 animate-flotar" />
+      <span className="mx-auto flex size-28 animate-flotar items-center justify-center rounded-3xl bg-grafito shadow-xl shadow-black/40"><Mascota className="size-20" /></span>
       <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-extrabold sm:text-5xl">
         Tu primer código <span className="text-menta">en un minuto</span>
       </h2>
