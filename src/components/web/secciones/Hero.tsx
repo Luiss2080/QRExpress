@@ -22,7 +22,7 @@ export function Hero() {
         </p>
         <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold sm:text-6xl lg:text-7xl">
           <span className="block animate-aparecer">Códigos QR que</span>
-          <span className="block animate-aparecer bg-linear-to-r from-fucsia-claro to-menta bg-clip-text text-transparent [animation-delay:120ms]">cambias sin reimprimir</span>
+          <span className="block animate-aparecer bg-linear-to-r from-fucsia-claro via-fucsia-claro via-40% to-menta bg-clip-text text-transparent [animation-delay:120ms]">cambias sin reimprimir</span>
         </h1>
         <p className="mx-auto mt-5 max-w-2xl animate-aparecer text-lg text-pretty text-white/85 [animation-delay:240ms] sm:text-xl">
           Crea el código, imprímelo una vez y actualiza su destino cuando quieras. Mide cuántas personas lo escanean, desde qué ciudad y en qué celular.
@@ -35,13 +35,13 @@ export function Hero() {
             <PlayCircle className="size-5" aria-hidden="true" /> Ver cómo cambia
           </Link>
         </div>
-        <ul className="mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-3">
+        <ul className="mx-auto mt-10 grid max-w-3xl grid-cols-3 gap-2 sm:gap-3">
           {CIFRAS.map((c, i) => (
-            <li key={c.texto} className="animate-aparecer rounded-2xl border border-white/15 bg-white/6 px-4 py-3" style={{ animationDelay: `${480 + i * 100}ms` }}>
-              <p className="font-titulo text-3xl font-extrabold text-menta">
+            <li key={c.texto} className="animate-aparecer rounded-2xl border border-white/15 bg-white/6 px-2 py-3 sm:px-4" style={{ animationDelay: `${480 + i * 100}ms` }}>
+              <p className="font-titulo text-xl font-extrabold text-menta sm:text-3xl">
                 <Contador valor={c.valor} sufijo={c.sufijo} />
               </p>
-              <p className="text-sm text-white/80">{c.texto}</p>
+              <p className="text-xs text-white/80 sm:text-sm">{c.texto}</p>
             </li>
           ))}
         </ul>
