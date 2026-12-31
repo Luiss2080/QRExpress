@@ -51,6 +51,8 @@ export async function CuentaLayout({ titulo, texto, pestana, antes, children }: 
       </section>
 
       <section className="relative isolate flex items-center justify-center overflow-hidden bg-linear-to-br from-fucsia-hondo via-grafito-2 to-grafito px-4 pt-20 pb-12" aria-labelledby="titulo-acceso">
+        <span aria-hidden="true" className="absolute -top-16 -right-20 -z-10 size-72 rotate-12 animate-flotar rounded-[3rem] border-[1.5rem] border-menta/60 p-6 [--giro:12deg]"><span className="block size-full rounded-3xl bg-menta/70" /></span>
+        <span aria-hidden="true" className="absolute -bottom-20 -left-24 -z-10 size-64 -rotate-12 animate-flotar rounded-[3rem] border-[1.5rem] border-fucsia/70 p-6 [--giro:-12deg] [animation-delay:-3s]"><span className="block size-full rounded-3xl bg-fucsia/70" /></span>
         <div className="relative w-full max-w-[29rem] animate-abrir rounded-[2rem] border-t-8 border-menta bg-white px-5 pt-14 pb-7 text-center text-grafito shadow-2xl shadow-black/50 sm:px-8">
           <MascotaIngreso />
           <h1 id="titulo-acceso" className="font-titulo text-3xl font-extrabold tracking-tight">{titulo}</h1>
