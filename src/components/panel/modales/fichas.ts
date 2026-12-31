@@ -47,7 +47,8 @@ export function fichaDe(modulo: string, f: Fila): Ficha {
         titulo: `Pago de ${t(f.usuario)}`, subtitulo: `Plan ${t(f.plan)} · cobro simulado`,
         panel: { area: "Pago simulado", icono: CreditCard, destacado: { etiqueta: "monto del plan", valor: bs(f.monto_bs) },
           datos: [{ etiqueta: "Estado", valor: etiqueta(f.estado) }, { etiqueta: "Método", valor: etiqueta(f.metodo) }], pie: "No se movió dinero real." },
-        detalles: [{ etiqueta: "Cliente", valor: t(f.usuario) }, { etiqueta: "Plan", valor: t(f.plan) }, { etiqueta: "Fecha", valor: fechaHora(f.fecha) }, { etiqueta: "Monto", valor: bs(f.monto_bs) }],
+        detalles: [{ etiqueta: "Cliente", valor: t(f.usuario) }, { etiqueta: "Plan", valor: t(f.plan) }, { etiqueta: "Fecha", valor: fechaHora(f.fecha) }, { etiqueta: "Origen del cobro", valor: "Pasarela de práctica de QRExpress" },
+          { etiqueta: "Aviso", valor: "Este cobro es simulado: sirve para probar el flujo de planes y no mueve dinero real.", ancho: true }],
       };
     default:
       return {
