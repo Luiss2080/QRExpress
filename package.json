@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:migrar": "node --env-file=.env.local scripts/db-migrar.mjs",
+    "db:demo": "node --env-file=.env.local scripts/db-migrar.mjs && node --env-file=.env.local scripts/db-demo.mjs",
+    "db:verificar": "node --env-file=.env.local scripts/db-verificar.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.0",
