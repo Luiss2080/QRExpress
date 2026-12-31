@@ -26,7 +26,7 @@ export function Paginacion({ pagina, total, porPagina, alCambiar }: Props) {
     <nav aria-label="Paginación" className="flex flex-col items-center gap-3 border-t border-grafito/10 px-4 py-4">
       <p className="text-sm text-grafito/75">Mostrando <b>{desde}–{hasta}</b> de <b>{total.toLocaleString("es-BO")}</b> registros</p>
       <div className="flex flex-wrap items-center justify-center gap-1.5">
-        <button type="button" className={`${base} ${reposo}`} disabled={pagina <= 1} onClick={() => alCambiar(1)} aria-label="Primera página"><ChevronsLeft className="size-4" aria-hidden="true" /></button>
+        <button type="button" className={`${base} ${reposo} hidden sm:flex`} disabled={pagina <= 1} onClick={() => alCambiar(1)} aria-label="Primera página"><ChevronsLeft className="size-4" aria-hidden="true" /></button>
         <button type="button" className={`${base} ${reposo}`} disabled={pagina <= 1} onClick={() => alCambiar(pagina - 1)} aria-label="Página anterior"><ChevronLeft className="size-4" aria-hidden="true" /></button>
         {paginas(pagina, ultima).map((p, i) =>
           p === "…" ? <span key={`e${i}`} className="px-1 text-grafito/50" aria-hidden="true">…</span> : (
@@ -34,7 +34,7 @@ export function Paginacion({ pagina, total, porPagina, alCambiar }: Props) {
               className={`${base} ${p === pagina ? "border-fucsia bg-fucsia text-white" : reposo}`}>{p}</button>
           ))}
         <button type="button" className={`${base} ${reposo}`} disabled={pagina >= ultima} onClick={() => alCambiar(pagina + 1)} aria-label="Página siguiente"><ChevronRight className="size-4" aria-hidden="true" /></button>
-        <button type="button" className={`${base} ${reposo}`} disabled={pagina >= ultima} onClick={() => alCambiar(ultima)} aria-label="Última página"><ChevronsRight className="size-4" aria-hidden="true" /></button>
+        <button type="button" className={`${base} ${reposo} hidden sm:flex`} disabled={pagina >= ultima} onClick={() => alCambiar(ultima)} aria-label="Última página"><ChevronsRight className="size-4" aria-hidden="true" /></button>
       </div>
     </nav>
   );
