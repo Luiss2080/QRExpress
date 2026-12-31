@@ -111,7 +111,7 @@ export function PanelShell({ usuario, conteos, children }: Props) {
           <div className="hidden min-w-0 items-center gap-3 md:flex">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-menta-pastel text-menta-hondo">{actual ? <actual.icono className="size-5" aria-hidden="true" /> : null}</span>
             <div className="min-w-0">
-              <div className="flex items-center gap-2"><b className="truncate">Panel de QRExpress</b><span className="rounded-full bg-fucsia-pastel px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-fucsia-hondo uppercase">{actual?.texto ?? "Panel"}</span></div>
+              <div className="flex items-center gap-2"><b className="truncate">Panel de QRExpress</b><span className="rounded-full bg-fucsia-pastel px-2.5 py-0.5 text-[11px] whitespace-nowrap font-extrabold tracking-wide text-fucsia-hondo uppercase">{actual?.texto ?? "Panel"}</span></div>
               <small className="text-grafito/70">Centro de control de tus códigos</small>
             </div>
           </div>
@@ -119,7 +119,7 @@ export function PanelShell({ usuario, conteos, children }: Props) {
           <div className="ml-auto flex items-center gap-2">
             <div className="hidden items-center gap-2 rounded-xl bg-grafito/5 px-3 py-2 text-sm font-semibold xl:flex" suppressHydrationWarning>
               <CalendarDays className="size-4 text-fucsia" aria-hidden="true" />
-              <span className="capitalize">{fecha}</span><i aria-hidden="true" className="h-4 w-px bg-grafito/20" /><time>{hora}</time>
+              <span className="whitespace-nowrap capitalize">{fecha}</span><i aria-hidden="true" className="h-4 w-px bg-grafito/20" /><time className="whitespace-nowrap">{hora}</time>
             </div>
             {visibles.has("consultas") && (
               <Link href="/panel/consultas" aria-label={`Avisos: ${conteos.consultas} consultas nuevas`} className="relative flex size-11 items-center justify-center rounded-xl border border-grafito/15 hover:border-fucsia">
