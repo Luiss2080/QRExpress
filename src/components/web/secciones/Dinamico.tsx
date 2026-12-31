@@ -53,7 +53,11 @@ export function Dinamico() {
           <h3 className="mt-5 text-2xl font-extrabold text-menta">{d.nombre}</h3>
           <p className="mt-2 text-white/90">{d.linea}</p>
           <p className="text-sm text-white/70">{d.hora}</p>
-          <p className="mt-auto pt-5 text-sm text-white/80">Escaneos de este código</p>
+          <span className="mt-4 inline-flex h-11 items-center rounded-full bg-menta px-6 font-extrabold text-grafito">Ver la carta</span>
+          <div className="mt-5 flex h-12 items-end gap-1.5" aria-hidden="true">
+            {[40, 65, 50, 85, 60, 95, 75].map((h, i) => <span key={i} style={{ height: `${h}%` }} className="w-4 rounded-t bg-linear-to-t from-fucsia to-menta" />)}
+          </div>
+          <p className="mt-auto pt-4 text-sm text-white/80">Escaneos de este código</p>
           <p className="font-titulo text-4xl font-extrabold" aria-live="polite">{escaneos.toLocaleString("es-BO")}</p>
         </div>
       </div>
