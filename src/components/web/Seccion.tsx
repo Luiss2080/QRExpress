@@ -4,6 +4,8 @@ type Props = {
   id?: string;
   fondo: string;
   oscuro?: boolean;
+  /** Fondo fucsia: etiqueta blanca y parte resaltada en grafito, para que se lean. */
+  sobreFucsia?: boolean;
   etiqueta: string;
   titulo: string;
   resalte: string;
@@ -13,14 +15,14 @@ type Props = {
 };
 
 /** Sección con fondo creativo y cabecera centrada: etiqueta, título con parte resaltada y descripción. */
-export function Seccion({ id, fondo, oscuro = true, etiqueta, titulo, resalte, texto, children, className = "" }: Props) {
+export function Seccion({ id, fondo, oscuro = true, sobreFucsia = false, etiqueta, titulo, resalte, texto, children, className = "" }: Props) {
   return (
     <section id={id} className={`relative isolate scroll-mt-16 overflow-hidden px-4 py-16 sm:px-6 sm:py-20 ${fondo} ${oscuro ? "text-white" : "text-grafito"} ${className}`}>
       <div className="mx-auto max-w-7xl">
         <header className="mx-auto max-w-2xl text-center">
-          <p className={`text-sm font-extrabold tracking-[0.18em] uppercase ${oscuro ? "text-menta" : "text-fucsia-hondo"}`}>{etiqueta}</p>
+          <p className={`text-sm font-extrabold tracking-[0.18em] uppercase ${sobreFucsia ? "text-white" : oscuro ? "text-menta" : "text-fucsia-hondo"}`}>{etiqueta}</p>
           <h2 className="mt-3 text-3xl leading-tight font-extrabold sm:text-5xl">
-            {titulo} <span className={oscuro ? "text-fucsia-claro" : "text-fucsia"}>{resalte}</span>
+            {titulo} <span className={sobreFucsia ? "text-grafito" : oscuro ? "text-fucsia-claro" : "text-fucsia"}>{resalte}</span>
           </h2>
           {texto && <p className={`mt-4 text-lg text-pretty ${oscuro ? "text-white/85" : "text-grafito/80"}`}>{texto}</p>}
         </header>
