@@ -46,7 +46,7 @@ export function ChatCuadri({ whatsapp, enLinea }: { whatsapp: string; enLinea: b
 
   useFocoAtrapado(caja, abierto);
   useEffect(() => { sessionStorage.setItem(CLAVE, JSON.stringify(mensajes.slice(-30))); }, [mensajes]);
-  useEffect(() => fin.current?.scrollIntoView({ block: "end", behavior: quieto() ? "auto" : "smooth" }), [mensajes, formulario, medir, escribiendo, abierto]);
+  useEffect(() => { fin.current?.scrollIntoView({ block: "end", behavior: quieto() ? "auto" : "smooth" }); }, [mensajes, formulario, medir, escribiendo, abierto]);
   useEffect(() => {
     window.addEventListener(EVENTO_CHAT, abrir);
     return () => window.removeEventListener(EVENTO_CHAT, abrir);
@@ -112,7 +112,7 @@ export function ChatCuadri({ whatsapp, enLinea }: { whatsapp: string; enLinea: b
               <h2 className="font-titulo font-extrabold">Cuadri</h2>
               <p className="flex items-center gap-1.5 text-xs text-white/95">
                 <span aria-hidden="true" className={`size-2 rounded-full ${enLinea ? "bg-menta" : "bg-white/50"}`} />
-                {escribiendo ? "escribiendo…" : enLinea ? "En línea · responde al instante" : "Respondo yo; el equipo vuelve mañana"}
+                {escribiendo ? "escribiendo…" : enLinea ? "En línea · al instante" : "Respondo yo; el equipo vuelve mañana"}
               </p>
             </div>
             <button onClick={nueva} aria-label="Empezar una charla nueva" title="Charla nueva" className="rounded-full px-2.5 py-1.5 text-xs font-bold hover:bg-black/25">Nueva</button>
