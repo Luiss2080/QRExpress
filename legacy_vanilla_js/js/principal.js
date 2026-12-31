@@ -11,7 +11,7 @@ import { LectorQR } from './modulos/lector-qr.js';
  */
 document.addEventListener('DOMContentLoaded', () => {
     // Inicializar Tema primero para evitar parpadeos
-    const gestorTemas = new GestorTemas();
+    new GestorTemas();
     
     const gestorHistorial = new GestorHistorial();
     const generadorQR = new GeneradorQR('contenedor-qr');
