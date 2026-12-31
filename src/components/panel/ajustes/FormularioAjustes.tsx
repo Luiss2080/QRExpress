@@ -28,7 +28,7 @@ function Campo({ c, valor, error, editable, alCambiar }: { c: CampoAjuste; valor
   );
 }
 
-function Bloque({ titulo, texto, icono: I, children }: { titulo: string; texto: string; icono: typeof Type; children: React.ReactNode }) {
+function Bloque({ titulo, texto, icono: I, children, dos }: { titulo: string; texto: string; icono: typeof Type; children: React.ReactNode; dos?: boolean }) {
   return (
     <section className="rounded-2xl border border-grafito/10 bg-white p-5 text-grafito shadow-sm">
       <div className="mb-4 flex flex-col items-center gap-1 text-center">
@@ -36,7 +36,7 @@ function Bloque({ titulo, texto, icono: I, children }: { titulo: string; texto: 
         <h2 className="text-xl font-extrabold">{titulo}</h2>
         <p className="max-w-md text-sm text-grafito/75">{texto}</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">{children}</div>
+      <div className={`grid gap-4 ${dos ? "sm:grid-cols-2 [&>:last-child:nth-child(odd)]:sm:col-span-2" : ""}`}>{children}</div>
     </section>
   );
 }
@@ -77,7 +77,7 @@ export function FormularioAjustes({ inicial, editable }: { inicial: Record<strin
         <Bloque titulo="Datos de la marca" texto="Nombre y horario que ve el cliente en la web." icono={Building2}>{bloque(CAMPOS_MARCA)}</Bloque>
         <Bloque titulo="Contacto" texto="Dónde te escriben y te encuentran." icono={Mail}>{bloque(CAMPOS_CONTACTO)}</Bloque>
       </div>
-      <Bloque titulo="Redes sociales" texto="TikTok, WhatsApp, Instagram, Facebook y X. Una red sin enlace no se muestra en el login ni en el pie." icono={Share2}>{bloque(CAMPOS_REDES)}</Bloque>
+      <Bloque titulo="Redes sociales" texto="TikTok, WhatsApp, Instagram, Facebook y X. Una red sin enlace no se muestra en el login ni en el pie." icono={Share2} dos>{bloque(CAMPOS_REDES)}</Bloque>
       {editable ? (
         <div className="flex justify-center">
           <button type="submit" disabled={guardando || hayError} className="flex h-12 items-center gap-2 rounded-xl bg-fucsia px-8 font-extrabold text-white shadow-md shadow-fucsia/30 hover:bg-fucsia-hondo disabled:opacity-50">
