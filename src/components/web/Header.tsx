@@ -76,7 +76,7 @@ export function Header({ whatsapp, horario, direccion }: Datos) {
 
   return (
     <>
-    <header ref={barra} className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${bajo || movil ? "border-b border-white/10 bg-grafito/90 shadow-lg shadow-black/30 backdrop-blur-lg" : "bg-transparent"}`}>
+    <header ref={barra} className={`fixed inset-x-0 top-0 z-[60] transition duration-300 ${bajo || movil ? "border-b border-white/10 bg-grafito/90 shadow-lg shadow-black/30 backdrop-blur-lg" : "bg-transparent"}`}>
       <div className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 ${bajo ? "h-14" : "h-16 lg:h-[4.5rem]"}`}>
         <Link href="/" aria-label="QRExpress, inicio" onClick={() => setMovil(false)} className="transition hover:scale-[1.03]">
           <Logo />

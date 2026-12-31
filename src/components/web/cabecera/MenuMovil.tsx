@@ -10,7 +10,7 @@ import { abrirChat } from "../eventos";
 export function MenuMovil({ abierto, cerrar }: { abierto: boolean; cerrar: () => void }) {
   const [seccion, setSeccion] = useState<string | null>("codigos");
   return (
-    <div id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú móvil" inert={!abierto} className={`fixed inset-0 z-40 flex flex-col overflow-y-auto fondo-modulos-oscuro px-4 pt-20 pb-8 transition duration-300 lg:hidden ${abierto ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}>
+    <div id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú móvil" inert={!abierto} className={`fixed inset-0 z-[55] flex flex-col overflow-y-auto fondo-modulos-oscuro px-4 pt-20 pb-8 transition duration-300 lg:hidden ${abierto ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}>
       <Link href="/#generador" onClick={cerrar} className="mb-4 flex h-14 items-center justify-center gap-2 rounded-2xl bg-fucsia text-sm font-extrabold tracking-wide uppercase shadow-lg shadow-fucsia/30 active:scale-95">
         <QrCode className="size-5" aria-hidden="true" /> Crear mi QR gratis
       </Link>
