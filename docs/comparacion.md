@@ -1,7 +1,6 @@
 # Comparación con las referencias
 
-Una pieza cuenta como hecha solo si el archivo de referencia fue leído. «Leído» = abierto en esta etapa (F4–F7).
-Las piezas de F1–F3 las cerró una etapa anterior; aquí se vuelve a contrastar la estructura de cabecera y pie y se deja marcado lo no releído.
+Una pieza cuenta como hecha solo si el archivo de referencia fue leído completo.
 
 | Pieza | Referencia leída | Qué tiene QRExpress | Commit |
 |---|---|---|---|
@@ -16,14 +15,17 @@ Las piezas de F1–F3 las cerró una etapa anterior; aquí se vuelve a contrasta
 | Modal de crear/editar | LaBoutique `ModalClienteForm` (estructura vista en ModalGestion) | `ModalFormulario.tsx` con errores por campo | 00cd201 |
 | Confirmación propia | LaBoutique `components/Modales/ModalConfirmacion` (reexportado en `Gestion/components/ModalConfirmacion.jsx`) | `ModalConfirmacion.tsx`, sin `window.confirm` | 3a6e0f5 |
 | Escape solo el de encima y foco atrapado | LaBoutique `ModalGestion.jsx` (Escape) | `pila.ts` (pila de modales) | cd44704 |
-| Cabecera con mega menú | HagamosTech `Layout/Header.jsx`, `MegaMenuServicios.jsx` | `web/Header.tsx` con mega menú y cierre diferido (hecho en F1; estructura contrastada ahora) | commits de F1 |
-| Pie en columnas con iconos | HagamosTech `Layout/Footer.jsx` | `web/Footer.tsx`, títulos centrados con icono, 4 columnas en XL | commits de F1 |
-| Login de dos zonas, hero, secciones | FULIEB `CuentaLayout.astro` | hechos en F1–F2; **no releídos en esta etapa** | — |
-| Fotos libres con crédito | Reglas C | `Ciudad.tsx` + `data/fotos.ts` (CC BY-SA 4.0, Wikimedia Commons) | 1b803b0 |
+| Cabecera con mega menú | HagamosTech `Layout/Header.jsx` (524 líneas), `Layout/MegaMenuServicios.jsx` (73), leídos completos | `web/Header.tsx`: mega menú con cierre diferido y Escape; faltaba la franja inferior con texto y acción, ya añadida | 90c0f1f |
+| Pie en columnas con iconos | HagamosTech `Layout/Footer.jsx` (286), leído completo | `web/Footer.tsx`: campo «Necesito…» a WhatsApp con mascota, 4 columnas con icono, estado «Atendiendo ahora», redes; faltaban volver arriba y enlaces legales/créditos, añadidos | e3fd363, 64c4999, af6a816 |
+| Widgets (chat WhatsApp) | HagamosTech `Widgets/ChatWhatsApp.jsx` (leídas 120 de 207 líneas) | mascota con chat a la izquierda y WhatsApp a la derecha; **no comparado entero** | — |
+| Login de dos zonas | FULIEB `layouts/CuentaLayout.astro`, `pages/login.astro`, `cuenta/{AccesoRapido,CampoClave,FormularioLogin,Pestanas.astro,UliIngreso,BotonEnvio,FormularioRecuperar,FormularioRestablecer,useEnvio}`, `ui/Redes.tsx` (el archivo `pie/Redes.astro` no existe; las redes están en `ui/Redes.tsx`), todos completos | `cuenta/CuentaLayout.tsx` y compañía. Faltaba: mosaico que cubra la escena, mascota que reacciona (ojos cerrados con la clave, duda con error), formas flotantes tras la tarjeta | 7179227, ea477b3, b993c3a, 15bde94 |
+| Hero y secciones de la portada | Reglas A1 a A5 revisadas en capturas a 1440 y 390 (no se leyó el `Portada.astro` de FULIEB: **hero no comparado con su archivo**) | Corregidos: resalte ilegible sobre fucsia, botones de planes desalineados, hueco en el manual | a5e8a00, 53c6ee7, 3ca0dfe |
+| Fotos libres con crédito | Reglas C | 4 fotos de Wikimedia Commons (CC BY / CC BY-SA) alternadas con 2 ilustraciones y página `/creditos` | 9b47a2c, d536af6, 7c5799a, 0da18b7, 818fcea |
 
 ## Lo que se superó
 Código con QR descargable (PNG/SVG) dentro de su ficha y enlace corto `/q/<slug>` que registra escaneos reales; los modales encadenan Ver → Borrar con la confirmación encima.
 
 ## No hecho o no comprobado
-- Menos de 4 fotos: dos descartadas por mostrar marcas o por ser poco útiles; la API de Commons limitó las consultas.
-- Login/hero/pie de F1–F2 no se releyeron contra FULIEB en esta etapa.
+- Hero de la portada no comparado con el archivo de FULIEB; `Widgets/ChatWhatsApp.jsx` leído en parte.
+- Fotos: se descartó una por mostrar una marca; Commons no ofrece búsqueda por licencia sin pausas, se hicieron pocas consultas.
+- Capturas del README a 1440 px; en celular solo se revisaron tramos, no se regeneraron.
