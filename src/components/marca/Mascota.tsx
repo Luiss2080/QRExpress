@@ -15,7 +15,7 @@ const FILAS = [
   "..##....##..",
 ];
 
-type Animo = "normal" | "contento";
+export type Animo = "normal" | "contento" | "dormido" | "confundido";
 
 export function Mascota({ className = "size-16", animo = "normal" }: { className?: string; animo?: Animo }) {
   const celdas: React.ReactNode[] = [];
@@ -30,7 +30,11 @@ export function Mascota({ className = "size-16", animo = "normal" }: { className
           celdas.push(
             <g key={`${x}-${y}`} className="origin-center animate-parpadeo" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
               <rect x={x} y={y} width={3} height={2} rx={0.5} fill="#16181d" />
-              <rect x={x + (animo === "contento" ? 1.1 : 0.8)} y={y + 0.4} width={0.9} height={0.9} rx={0.2} fill="#3ee6a8" />
+              {animo === "dormido" ? (
+                <rect x={x + 0.3} y={y + 0.9} width={2.4} height={0.25} rx={0.12} fill="#3ee6a8" />
+              ) : (
+                <rect x={x + (animo === "contento" ? 1.1 : animo === "confundido" ? 1.6 : 0.8)} y={y + (animo === "confundido" ? 0.8 : 0.4)} width={animo === "confundido" ? 0.6 : 0.9} height={animo === "confundido" ? 0.6 : 0.9} rx={0.2} fill="#3ee6a8" />
+              )}
             </g>,
           );
         }
