@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft, BarChart3, FolderKanban, Repeat } from "lucide-react";
 import { Logo } from "@/components/marca/Logo";
-import { Mascota } from "@/components/marca/Mascota";
 import { Redes } from "@/components/ui/Redes";
 import { leerAjustes, redesVisibles } from "@/server/ajustes";
+import { MascotaIngreso } from "./MascotaIngreso";
 import { EscenaModulos } from "./EscenaModulos";
 import { Pestanas } from "./Pestanas";
 
@@ -52,9 +52,7 @@ export async function CuentaLayout({ titulo, texto, pestana, antes, children }: 
 
       <section className="relative isolate flex items-center justify-center overflow-hidden bg-linear-to-br from-fucsia-hondo via-grafito-2 to-grafito px-4 pt-20 pb-12" aria-labelledby="titulo-acceso">
         <div className="relative w-full max-w-[29rem] animate-abrir rounded-[2rem] border-t-8 border-menta bg-white px-5 pt-14 pb-7 text-center text-grafito shadow-2xl shadow-black/50 sm:px-8">
-          <span className="absolute -top-12 left-1/2 flex size-24 -translate-x-1/2 items-center justify-center rounded-3xl bg-grafito shadow-xl ring-4 ring-white">
-            <Mascota className="size-16" />
-          </span>
+          <MascotaIngreso />
           <h1 id="titulo-acceso" className="font-titulo text-3xl font-extrabold tracking-tight">{titulo}</h1>
           <p className="mt-1.5 text-pretty text-grafito/75">{texto}</p>
           {pestana && <Pestanas activa={pestana} />}
