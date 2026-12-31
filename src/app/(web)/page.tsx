@@ -1,5 +1,6 @@
 import { leerAjustes } from "@/server/ajustes";
 import { Casos } from "@/components/web/secciones/Casos";
+import { Ciudad } from "@/components/web/secciones/Ciudad";
 import { Cierre } from "@/components/web/secciones/Cierre";
 import { Cinta } from "@/components/web/secciones/Cinta";
 import { Dinamico } from "@/components/web/secciones/Dinamico";
@@ -21,6 +22,7 @@ export default async function Inicio() {
       <Dinamico />
       <Pasos />
       <Casos />
+      <Ciudad />
       <Planes />
       <Preguntas />
       <Cierre whatsapp={a.whatsapp_numero || "59175522261"} />
