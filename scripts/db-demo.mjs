@@ -5,7 +5,6 @@ import { abrir } from './lib-db.mjs';
 
 let semilla = 20261231;
 const azar = () => ((semilla = (semilla * 1664525 + 1013904223) % 4294967296) / 4294967296);
-const elegir = (lista) => lista[Math.floor(azar() * lista.length)];
 const ponderado = (pares) => {
   let r = azar() * pares.reduce((s, [, p]) => s + p, 0);
   for (const [v, p] of pares) if ((r -= p) <= 0) return v;
@@ -42,7 +41,6 @@ const campanas = [
   ['Carnaval cruceño', 'Programa de comparsas y puntos de venta autorizados.', 'eventos'],
 ];
 
-const tipos = ['url', 'whatsapp', 'wifi', 'correo', 'ubicacion', 'texto', 'menu'];
 const paresColor = [['#16181d', '#ffffff'], ['#d4147a', '#ffffff'], ['#0b6e4f', '#f2fff9'], ['#3b1d4a', '#ffffff'], ['#16181d', '#c9f5df'], ['#a3166a', '#fff7fb']];
 const zonas = ['Equipetrol', 'Plan Tres Mil', 'Casco Viejo', 'Urbarí', 'Los Pozos', 'Villa 1.º de Mayo', 'Las Palmas', 'Hamacas'];
 const destinoDe = (tipo, n) => {
