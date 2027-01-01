@@ -7,7 +7,7 @@ const COLORES = ["#e5177e", "#3ee6a8", "#16181d", "#ff4fa6", "#0b8f63"];
 
 function Tarjeta({ titulo, texto, children, className = "" }: { titulo: string; texto: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`flex flex-col rounded-2xl border border-grafito/10 bg-white p-5 shadow-sm ${className}`}>
+    <section className={`flex min-w-0 flex-col rounded-2xl border border-grafito/10 bg-white p-5 shadow-sm ${className}`}>
       <h2 className="font-titulo text-lg font-extrabold">{titulo}</h2>
       <p className="mb-3 text-sm text-grafito/70">{texto}</p>
       <div className="min-h-0 flex-1">{children}</div>
