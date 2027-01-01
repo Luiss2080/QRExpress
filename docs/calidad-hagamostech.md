@@ -26,3 +26,18 @@ Referencia leída completa: `Layout/{Header,Footer,MegaMenuServicios,MenuCuenta,
 ## No comprobado
 - Prueba en un celular físico; solo se revisó en un viewport de 390 px.
 - Lectores de pantalla reales; se cuidaron roles, nombres y `role="status"`.
+
+## Segunda pasada (1-ene-2027): lado a lado con HagamosTech levantado
+
+Capturas a 1440 y 390 de HagamosTech (puerto propio, solo lectura) y de QRExpress.
+
+**Por qué no se podía abrir el chat:** en desarrollo, el indicador de Next.js («N») queda justo encima del botón de Cuadri (abajo a la izquierda) y se traga el clic. No es un fallo del sitio: en la compilación de producción no existe. El chat se recorrió paso a paso con `next start` (temas, «escribiendo», respuestas, enlaces, Escape y clic afuera), y el panel con `next dev` porque el acceso rápido por rol solo existe en desarrollo.
+
+| Pieza | HagamosTech | QRExpress | Cierre |
+|---|---|---|---|
+| Burbujas | Hora en cada mensaje | Sin hora | Hora en cada burbuja (se guarda en la memoria de la sesión) |
+| Respuestas | Tarjeta con enlace a la página | Solo texto | Cada respuesta lleva su tarjeta: planes, generador de carta, wifi o WhatsApp |
+
+Modales del panel (Ver, Editar, Crear y Borrar) probados a 1440 y 390: foco atrapado al tabular y Escape cierra el de encima. Capturas miradas una por una.
+
+Modo oscuro: el sitio público ya es oscuro, igual que HagamosTech; el panel tiene barra oscura y contenido claro. No se añadió interruptor (el de HagamosTech solo aparece con sesión iniciada); queda pendiente.
