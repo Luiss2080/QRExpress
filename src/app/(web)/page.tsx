@@ -8,6 +8,7 @@ import { Hero } from "@/components/web/secciones/Hero";
 import { Pasos } from "@/components/web/secciones/Pasos";
 import { Planes } from "@/components/web/secciones/Planes";
 import { Preguntas } from "@/components/web/secciones/Preguntas";
+import { Taller } from "@/components/web/secciones/Taller";
 import { Tipos } from "@/components/web/secciones/Tipos";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +20,7 @@ export default async function Inicio() {
       <Hero />
       <Cinta />
       <Tipos />
+      <Taller />
       <Dinamico />
       <Pasos />
       <Casos />
