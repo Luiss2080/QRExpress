@@ -29,7 +29,7 @@ export function Densidad() {
           <textarea value={texto} onChange={(e) => setTexto(e.target.value.slice(0, 600))} rows={3} className="mt-2 w-full resize-none rounded-2xl border-2 border-white/20 bg-grafito/70 p-4 text-base focus:border-menta focus:outline-none" />
         </label>
         <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-          {[{ l: "Versión", d: real.version }, { l: "Módulos por lado", d: real.n }, { l: "Lado mínimo", d: `${real.minCm} cm` }].map((x) => (
+          {[{ l: "Versión", d: real.version }, { l: "Módulos por lado", d: real.n }, { l: "Lado mínimo", d: `${real.minCm.toLocaleString("es-BO")} cm` }].map((x) => (
             <div key={x.l} className="rounded-2xl border border-white/15 bg-white/8 px-2 py-3"><p className="font-titulo text-2xl font-extrabold text-fucsia-claro sm:text-3xl">{x.d}</p><p className="text-xs font-bold text-white/75 sm:text-sm">{x.l}</p></div>
           ))}
         </div>
