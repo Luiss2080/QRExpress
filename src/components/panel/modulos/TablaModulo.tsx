@@ -1,4 +1,5 @@
-import { Eye, Pencil, SearchX, Trash2 } from "lucide-react";
+import { Eye, Pencil, Trash2 } from "lucide-react";
+import { VacioQr } from "@/components/ui/VacioQr";
 import { Celda } from "./Celda";
 import type { Fila, ModuloUI } from "./tipos";
 
@@ -16,7 +17,7 @@ export function TablaModulo({ ui, filas, cargando, puedeEditar, puedeBorrar, alV
   if (!cargando && filas.length === 0) {
     return (
       <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
-        <span className="flex size-16 items-center justify-center rounded-2xl bg-fucsia-pastel text-fucsia"><SearchX className="size-8" aria-hidden="true" /></span>
+        <VacioQr className="h-28 w-36" />
         <h3 className="text-xl font-extrabold">{ui.vacio.titulo}</h3>
         <p className="max-w-sm text-grafito/75">{ui.vacio.texto}</p>
         <button type="button" onClick={alLimpiar} className="h-11 rounded-xl bg-grafito px-5 text-sm font-extrabold text-white hover:bg-fucsia">Quitar filtros</button>
