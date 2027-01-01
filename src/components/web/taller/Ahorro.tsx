@@ -30,8 +30,8 @@ function Campo({ etiqueta, valor, min, max, paso, sufijo, alCambiar }: { etiquet
 
 export function Ahorro() {
   const [codigos, setCodigos] = useState(20);
-  const [costo, setCosto] = useState(15);
-  const [cambios, setCambios] = useState(3);
+  const [costo, setCosto] = useState(25);
+  const [cambios, setCambios] = useState(4);
   const r = calcularAhorro(codigos, costo, cambios);
   const mayor = Math.max(r.impreso, r.anual, 1);
   return (
