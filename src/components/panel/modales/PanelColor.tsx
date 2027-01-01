@@ -10,7 +10,7 @@ export function PanelColor({ area, icono: Icono, destacado, datos = [], lista, p
   const cifras = datos.length % 2 === 1 ? datos.slice(0, -1) : datos;
   return (
     <div className="relative isolate flex flex-col items-center gap-4 overflow-hidden text-center">
-      <MallaViva columnas={12} filas={8} tono="menta" className="-top-4 -right-6 h-36 w-56 opacity-40" />
+      <MallaViva columnas={12} filas={8} tono="menta" className="-top-6 -right-8 h-24 w-40 opacity-20" />
       <span className="flex size-16 animate-brillo items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30"><Icono className="size-8 text-menta" aria-hidden="true" /></span>
       <p className="text-xs font-extrabold tracking-[0.18em] text-menta uppercase">{area}</p>
       {destacado && (
