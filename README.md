@@ -2,13 +2,23 @@
   <img src="docs/assets/logo.svg" width="96" alt="Logo de QRExpress" />
   <h1>QRExpress</h1>
   <p><b>Códigos QR que cambias sin reimprimir, con estadísticas de escaneos por campaña.</b></p>
-  <p>Next.js 16 · React 19 · TypeScript · Tailwind 4 · MySQL propia (<code>qrexpress</code>)</p>
+
+  <img src="https://img.shields.io/badge/estado-funcional-16a34a?style=for-the-badge" alt="Estado: funcional" />
+  <img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=nextdotjs" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/MySQL-qrexpress-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/tests-49%20pasan-brightgreen?style=for-the-badge" alt="49 pruebas pasan" />
+  <a href="https://github.com/Luiss2080/QRExpress/actions/workflows/ci.yml"><img src="https://github.com/Luiss2080/QRExpress/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/dise%C3%B1ado%20con-SDD-8b5cf6?style=for-the-badge" alt="Diseñado con SDD" />
+
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-qué-incluye">Qué incluye</a> ·
     <a href="#-pruebas">Pruebas</a> ·
     <a href="#-seguridad">Seguridad</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -83,6 +93,10 @@ Cubren la lógica de `src/lib/` y `src/server/` y las rutas de la API con admini
 - Escáner por webcam y generación masiva por CSV.
 - Modo oscuro con interruptor.
 - `legacy_vanilla_js/` es histórico y no está verificado.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
