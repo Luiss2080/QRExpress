@@ -98,6 +98,14 @@
   background-size: auto, auto, 32px 32px;
 }
 
+@utility fondo-ondas-oscuro {
+  background-color: #111318;
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgb(229 23 126 / 0.3), transparent 45%),
+    radial-gradient(ellipse at 100% 100%, rgb(62 230 168 / 0.26), transparent 45%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 26px);
+}
+
 /* Destello que cruza una card al pasar el ratón (solo transform, sin repintar el fondo). */
 @utility destello {
   position: relative;
