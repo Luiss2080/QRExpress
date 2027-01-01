@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { MallaViva } from "@/components/ui/MallaViva";
 
 export type DatoPanel = { etiqueta: string; valor: string };
 export type PanelDatos = { area: string; icono: LucideIcon; destacado?: DatoPanel; datos?: DatoPanel[]; lista?: { titulo: string; filas: { texto: string; valor: string }[] }; pie?: string };
@@ -8,8 +9,9 @@ export function PanelColor({ area, icono: Icono, destacado, datos = [], lista, p
   // Nunca una casilla suelta: 2, 4 o 6 datos.
   const cifras = datos.length % 2 === 1 ? datos.slice(0, -1) : datos;
   return (
-    <div className="flex flex-col items-center gap-4 text-center">
-      <span className="flex size-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30"><Icono className="size-8 text-menta" aria-hidden="true" /></span>
+    <div className="relative isolate flex flex-col items-center gap-4 overflow-hidden text-center">
+      <MallaViva columnas={12} filas={8} tono="menta" className="-top-4 -right-6 h-36 w-56 opacity-40" />
+      <span className="flex size-16 animate-brillo items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30"><Icono className="size-8 text-menta" aria-hidden="true" /></span>
       <p className="text-xs font-extrabold tracking-[0.18em] text-menta uppercase">{area}</p>
       {destacado && (
         <div className="w-full rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
