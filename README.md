@@ -105,3 +105,14 @@ No hay archivo `LICENSE` en la raíz: sin licencia definida, todos los derechos 
 <div align="center">
   <sub>Hecho por Luiss2080 · Santa Cruz de la Sierra, Bolivia</sub>
 </div>
+
+## Riqueza visual
+
+Pasada de diseño comercial (1-ene-2027). Diagnóstico en `docs/riqueza-visual.md`.
+
+- **Portada:** códigos QR reales que se arman módulo a módulo con barrido de escaneo, y cuadrículas vivas que titilan.
+- **Secciones:** encabezado con icono entre esquinas de localizador QR, cuadrícula viva de fondo y cards con destello al pasar el ratón.
+- **El taller del QR** (tres herramientas gratis con datos reales): tamaño según la distancia (lado = una décima parte), ahorro de reimpresión frente al plan dinámico, y densidad del código (versión, módulos y lado mínimo, comparado con el enlace corto).
+- **Panel:** menú con iconos de color por categoría, barra y resplandor en el ítem activo; encabezado de módulo con banda de color; cifras con franja y destello; panel de color de los modales con cuadrícula; ilustración propia en estados vacíos.
+
+![El taller del QR](docs/screenshots/taller.png)
