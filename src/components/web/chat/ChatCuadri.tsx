@@ -1,16 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, BookOpen, Ruler, Send, Wifi, X, MessageCircle, Wallet } from "lucide-react";
 import { Mascota } from "@/components/marca/Mascota";
 import { LogoRed } from "@/components/ui/Redes";
-import { MEDIR_QR, mensajeParaWhatsApp, responder, SALUDO, TEMAS } from "@/data/chat";
+import { MEDIR_QR, mensajeParaWhatsApp, responderConEnlace, SALUDO, TEMAS, type Enlace } from "@/data/chat";
 import { EVENTO_CHAT } from "../eventos";
 import { Escribiendo } from "./Escribiendo";
 import { useFocoAtrapado } from "./useFocoAtrapado";
 import { VerificadorQr } from "./VerificadorQr";
 
-type Mensaje = { de: "cuadri" | "yo"; texto: string };
+type Mensaje = { de: "cuadri" | "yo"; texto: string; hora?: string; enlace?: Enlace };
+const ahora = () => new Date().toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit" });
 const CLAVE = "qrx-chat";
 const ICONOS = { carta: BookOpen, wifi: Wifi, pedidos: MessageCircle, medir: Ruler, precio: Wallet };
 const campo = "h-11 w-full rounded-xl border border-white/15 bg-grafito px-3 text-base text-white outline-none placeholder:text-white/45 focus:border-menta sm:text-sm";
@@ -65,11 +67,11 @@ export function ChatCuadri({ whatsapp, enLinea }: { whatsapp: string; enLinea: b
   }, []);
 
   /** Cuadri contesta después de un instante, con el indicador de escritura. */
-  const contestar = (respuesta: string, despues?: () => void) => {
+  const contestar = (respuesta: string, despues?: () => void, enlace?: Enlace) => {
     setEscribiendo(true);
     setTimeout(() => {
       setEscribiendo(false);
-      setMensajes((m) => [...m, { de: "cuadri", texto: respuesta }]);
+      setMensajes((m) => [...m, { de: "cuadri", texto: respuesta, hora: ahora(), enlace }]);
       despues?.();
     }, quieto() ? 0 : 800);
   };
@@ -78,11 +80,11 @@ export function ChatCuadri({ whatsapp, enLinea }: { whatsapp: string; enLinea: b
     const limpia = pregunta.trim();
     if (!limpia || escribiendo) return;
     setTexto("");
-    setMensajes((m) => [...m, { de: "yo", texto: limpia }]);
+    setMensajes((m) => [...m, { de: "yo", texto: limpia, hora: ahora() }]);
     if (limpia === "Dejar una consulta") return contestar("Con gusto. Déjame tu nombre, un contacto y qué necesitas, y el equipo te responde.", () => setFormulario(true));
     if (limpia === MEDIR_QR) return contestar("Pega el enlace o texto de tu código y lo mido con el mismo generador del sitio.", () => setMedir(true));
-    const resp = responder(limpia);
-    contestar(resp ?? "Eso lo ve mejor una persona del equipo. Déjame tu consulta o escríbenos por WhatsApp.", () => !resp && setFormulario(true));
+    const resp = responderConEnlace(limpia);
+    contestar(resp?.texto ?? "Eso lo ve mejor una persona del equipo. Déjame tu consulta o escríbenos por WhatsApp.", () => !resp && setFormulario(true), resp?.enlace);
   };
 
   const enviar = async (e: React.FormEvent) => {
@@ -120,7 +122,17 @@ export function ChatCuadri({ whatsapp, enLinea }: { whatsapp: string; enLinea: b
           </header>
           <div className="flex-1 space-y-2.5 overflow-y-auto overscroll-contain p-4" role="log" aria-live="polite">
             {mensajes.map((m, i) => (
-              <p key={i} className={`max-w-[85%] animate-abrir rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.de === "yo" ? "ml-auto rounded-br-sm bg-menta font-semibold text-grafito" : "rounded-bl-sm bg-white/10"}`}>{m.texto}</p>
+              <div key={i} className={`flex max-w-[85%] animate-abrir flex-col gap-1.5 ${m.de === "yo" ? "ml-auto items-end" : "items-start"}`}>
+                <p className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.de === "yo" ? "rounded-br-sm bg-menta font-semibold text-grafito" : "rounded-bl-sm bg-white/10"}`}>
+                  {m.texto}
+                  {m.hora && <span className={`mt-1 block text-[10px] tabular-nums ${m.de === "yo" ? "text-grafito/70" : "text-white/55"}`}>{m.hora}</span>}
+                </p>
+                {m.enlace && (
+                  <Link href={m.enlace.href} onClick={cerrar} className="group flex items-center gap-2 rounded-xl border border-menta/40 bg-grafito/60 px-3 py-2 text-xs font-extrabold text-menta transition hover:bg-menta hover:text-grafito">
+                    {m.enlace.nombre}<ArrowRight className="size-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             ))}
             {escribiendo && <Escribiendo />}
             {conTemas && !escribiendo && (
