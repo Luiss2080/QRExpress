@@ -16,11 +16,11 @@ export function Hero() {
     <section className="relative isolate overflow-hidden fondo-modulos-oscuro px-4 pt-28 pb-16 sm:px-6 sm:pt-36">
       <MallaViva columnas={14} filas={12} className="top-24 -left-4 hidden h-72 w-80 opacity-70 xl:block" />
       <MallaViva columnas={14} filas={12} tono="menta" className="top-40 -right-4 hidden h-72 w-80 opacity-60 xl:block" />
-      <figure className="absolute top-36 left-6 -z-10 hidden w-44 -rotate-6 animate-flotar text-center 2xl:block [--giro:-6deg]">
+      <figure className="absolute top-36 left-6 -z-10 hidden w-44 -rotate-6 animate-flotar text-center xl:block [--giro:-6deg]">
         <QrVivo texto="https://qrexpress.bo/carta" etiqueta="Ejemplo de código de una carta" />
         <figcaption className="mt-2 text-sm font-bold text-white/85">Carta del día</figcaption>
       </figure>
-      <figure className="absolute top-44 right-6 -z-10 hidden w-44 rotate-6 animate-flotar text-center [animation-delay:-3s] 2xl:block [--giro:6deg]">
+      <figure className="absolute top-44 right-6 -z-10 hidden w-44 rotate-6 animate-flotar text-center [animation-delay:-3s] xl:block [--giro:6deg]">
         <QrVivo texto="https://wa.me/59175522261" etiqueta="Ejemplo de código de WhatsApp" />
         <figcaption className="mt-2 text-sm font-bold text-white/85">Pedidos por WhatsApp</figcaption>
       </figure>
