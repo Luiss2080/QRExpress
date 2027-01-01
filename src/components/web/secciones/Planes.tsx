@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, BadgeDollarSign } from "lucide-react";
 import { Seccion } from "../Seccion";
 
 const PLANES = [
@@ -10,7 +10,7 @@ const PLANES = [
 
 export function Planes() {
   return (
-    <Seccion id="planes" fondo="fondo-modulos-oscuro" etiqueta="Planes" titulo="Precios en bolivianos," resalte="sin letra chica" texto="El generador es gratis. Pagas solo cuando necesitas más códigos dinámicos o más escaneos.">
+    <Seccion icono={BadgeDollarSign} malla="izquierda" id="planes" fondo="fondo-modulos-oscuro" etiqueta="Planes" titulo="Precios en bolivianos," resalte="sin letra chica" texto="El generador es gratis. Pagas solo cuando necesitas más códigos dinámicos o más escaneos.">
       <div className="mx-auto grid max-w-5xl gap-5 lg:grid-cols-3">
         {PLANES.map((p, i) => (
           <article key={p.nombre} style={{ animationDelay: `${i * 90}ms` }} className={`flex animate-aparecer flex-col items-center rounded-3xl border p-7 text-center transition duration-300 hover:-translate-y-2 ${p.destacado ? "border-fucsia bg-linear-to-b from-fucsia/25 to-grafito-2 shadow-2xl shadow-fucsia/25 lg:scale-105" : "border-white/15 bg-white/6"}`}>

@@ -1,4 +1,4 @@
-import { Link2, Mail, MapPin, MessageCircle, Type, Utensils, Wifi, Zap } from "lucide-react";
+import { Link2, Mail, MapPin, MessageCircle, Type, Utensils, Wifi, Zap, QrCode } from "lucide-react";
 import { Seccion, Tarjeta } from "../Seccion";
 
 const TIPOS = [
@@ -14,7 +14,7 @@ const TIPOS = [
 
 export function Tipos() {
   return (
-    <Seccion id="tipos" fondo="fondo-menta" oscuro={false} etiqueta="Tipos de código" titulo="Un código para cada" resalte="cosa que haces" texto="Elige qué quieres que pase cuando alguien apunte su celular. El generador arma el formato correcto por ti.">
+    <Seccion icono={QrCode} malla="derecha" id="tipos" fondo="fondo-menta" oscuro={false} etiqueta="Tipos de código" titulo="Un código para cada" resalte="cosa que haces" texto="Elige qué quieres que pase cuando alguien apunte su celular. El generador arma el formato correcto por ti.">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {TIPOS.map((t, i) => (
           <Tarjeta key={t.titulo} claro indice={i} icono={t.icono} titulo={t.titulo} texto={t.texto} pie={<span className="inline-block rounded-full bg-fucsia-pastel px-3 py-1 text-xs font-extrabold text-fucsia-hondo">{t.dato}</span>} />

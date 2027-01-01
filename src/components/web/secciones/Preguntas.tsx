@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, CircleHelp } from "lucide-react";
 import { Seccion } from "../Seccion";
 
 const PREGUNTAS = [
@@ -12,7 +12,7 @@ const PREGUNTAS = [
 
 export function Preguntas() {
   return (
-    <Seccion id="preguntas" fondo="fondo-menta" oscuro={false} etiqueta="Preguntas" titulo="Lo que nos preguntan" resalte="antes de empezar">
+    <Seccion icono={CircleHelp} malla="derecha" id="preguntas" fondo="fondo-menta" oscuro={false} etiqueta="Preguntas" titulo="Lo que nos preguntan" resalte="antes de empezar">
       <div className="mx-auto max-w-3xl space-y-3">
         {PREGUNTAS.map(({ p, r }) => (
           <details key={p} className="group rounded-2xl border border-grafito/10 bg-white shadow-md transition open:border-fucsia open:shadow-lg open:shadow-fucsia/15">

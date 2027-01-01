@@ -1,4 +1,4 @@
-import { BarChart3, Download, Palette, PenLine } from "lucide-react";
+import { BarChart3, Download, Palette, PenLine, ListOrdered } from "lucide-react";
 import { Seccion } from "../Seccion";
 
 const PASOS = [
@@ -10,7 +10,7 @@ const PASOS = [
 
 export function Pasos() {
   return (
-    <Seccion id="pasos" fondo="fondo-pizarra" etiqueta="Cómo funciona" titulo="De la idea al código en" resalte="cuatro pasos">
+    <Seccion icono={ListOrdered} malla="izquierda" id="pasos" fondo="fondo-pizarra" etiqueta="Cómo funciona" titulo="De la idea al código en" resalte="cuatro pasos">
       <ol className="relative mx-auto grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-4">
         <span aria-hidden="true" className="absolute top-10 right-[12%] left-[12%] hidden h-1 rounded bg-linear-to-r from-fucsia via-menta to-fucsia opacity-50 lg:block" />
         {PASOS.map(({ icono: Icono, titulo, texto }, i) => (

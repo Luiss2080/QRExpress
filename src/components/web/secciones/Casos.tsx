@@ -1,4 +1,4 @@
-import { Building2, GraduationCap, HeartPulse, Map, Store, Utensils } from "lucide-react";
+import { Building2, GraduationCap, HeartPulse, Map, Store, Utensils, Users } from "lucide-react";
 import { Seccion, Tarjeta } from "../Seccion";
 
 // Casos de uso por rol: describen qué puede hacer cada persona, no son testimonios.
@@ -13,7 +13,7 @@ const CASOS = [
 
 export function Casos() {
   return (
-    <Seccion id="casos" fondo="fondo-rosa" oscuro={false} etiqueta="Casos de uso" titulo="Lo que puede hacer cada" resalte="persona de tu equipo" texto="Ejemplos de uso por rol, pensados para negocios de Santa Cruz.">
+    <Seccion icono={Users} malla="derecha" id="casos" fondo="fondo-rosa" oscuro={false} etiqueta="Casos de uso" titulo="Lo que puede hacer cada" resalte="persona de tu equipo" texto="Ejemplos de uso por rol, pensados para negocios de Santa Cruz.">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {CASOS.map((c, i) => (
           <Tarjeta key={c.rol} claro indice={i} icono={c.icono} titulo={c.rol} texto={c.texto} pie={<span className="inline-block rounded-full bg-menta px-3 py-1 text-xs font-extrabold text-grafito">{c.cifra}</span>} />

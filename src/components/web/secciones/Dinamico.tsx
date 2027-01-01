@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Printer, ScanLine, Smartphone } from "lucide-react";
+import { Printer, ScanLine, Smartphone, Zap } from "lucide-react";
 import { generateQrDataUrl } from "@/lib/qr-utils";
 import { Seccion } from "../Seccion";
 
@@ -23,7 +23,7 @@ export function Dinamico() {
   }, []);
 
   return (
-    <Seccion id="dinamico" fondo="fondo-fucsia" sobreFucsia etiqueta="La idea de QRExpress" titulo="Imprimes una vez," resalte="cambias cuando quieras" texto="El código de la mesa apunta a un enlace corto. Tú decides adónde lleva hoy, y cada escaneo se cuenta.">
+    <Seccion icono={Zap} malla="derecha" id="dinamico" fondo="fondo-fucsia" sobreFucsia etiqueta="La idea de QRExpress" titulo="Imprimes una vez," resalte="cambias cuando quieras" texto="El código de la mesa apunta a un enlace corto. Tú decides adónde lleva hoy, y cada escaneo se cuenta.">
       <div className="mx-auto grid max-w-5xl items-stretch gap-6 lg:grid-cols-[1fr_auto_1fr]">
         <div className="flex flex-col items-center justify-center rounded-3xl bg-white p-6 text-center text-grafito shadow-2xl shadow-black/30">
           <span className="flex items-center gap-2 rounded-full bg-menta-pastel px-3 py-1 text-sm font-extrabold text-menta-hondo"><Printer className="size-4" aria-hidden="true" /> Impreso en la mesa 4</span>

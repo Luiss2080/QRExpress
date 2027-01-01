@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, ScanLine } from "lucide-react";
+import { ExternalLink, MapPinned, ScanLine } from "lucide-react";
 import { FOTOS } from "@/data/fotos";
 import { Mascota } from "@/components/marca/Mascota";
 import { Seccion } from "../Seccion";
@@ -9,7 +9,7 @@ import { Seccion } from "../Seccion";
 export function Ciudad() {
   const [a, b, c, d] = FOTOS;
   return (
-    <Seccion id="ciudad" fondo="fondo-menta" oscuro={false} etiqueta="Hecho en Santa Cruz" titulo="Tus códigos, en los lugares que" resalte="la gente recorre" texto="Del Casco Viejo a los parques: un QR bien puesto convierte un paseo en información útil.">
+    <Seccion icono={MapPinned} malla="izquierda" id="ciudad" fondo="fondo-menta" oscuro={false} etiqueta="Hecho en Santa Cruz" titulo="Tus códigos, en los lugares que" resalte="la gente recorre" texto="Del Casco Viejo a los parques: un QR bien puesto convierte un paseo en información útil.">
       <div className="grid gap-5 lg:grid-cols-3">
         {[a, null, c, null, b, d].map((f, i) =>
           f ? (
