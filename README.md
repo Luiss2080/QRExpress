@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
   <img src="https://img.shields.io/badge/MySQL-qrexpress-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
-  <img src="https://img.shields.io/badge/tests-49%20pasan-brightgreen?style=for-the-badge" alt="49 pruebas pasan" />
+  <img src="https://img.shields.io/badge/tests-55%20pasan-brightgreen?style=for-the-badge" alt="55 pruebas pasan" />
   <a href="https://github.com/Luiss2080/QRExpress/actions/workflows/ci.yml"><img src="https://github.com/Luiss2080/QRExpress/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/dise%C3%B1ado%20con-SDD-8b5cf6?style=for-the-badge" alt="Diseñado con SDD" />
 
@@ -74,7 +74,7 @@ legacy_vanilla_js/  versión histórica en JS puro; no se compila ni se desplieg
 ## 🧪 Pruebas
 
 ```bash
-npm test            # 49 pruebas en 10 archivos (vitest)
+npm test            # 55 pruebas en 12 archivos (vitest)
 npm run api:probar  # 23 comprobaciones de rutas con los tres roles
 ```
 
