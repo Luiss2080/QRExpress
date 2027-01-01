@@ -27,6 +27,9 @@
   --animate-parpadeo: parpadeo 4.5s ease-in-out infinite;
   --animate-barrido: barrido 3.4s linear infinite;
   --animate-abrir: abrir 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-titilar: titilar 4.2s ease-in-out infinite;
+  --animate-brillo: brillo 2.6s ease-in-out infinite;
+  --animate-armar: armar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   @keyframes aparecer { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
   @keyframes flotar { 0%, 100% { transform: translateY(0) rotate(var(--giro, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--giro, 0deg)); } }
@@ -34,6 +37,9 @@
   @keyframes pulso { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
   @keyframes parpadeo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
   @keyframes barrido { from { top: 4%; } 50% { top: 92%; } to { top: 4%; } }
+  @keyframes titilar { 0%, 100% { opacity: 0.12; transform: scale(0.8); } 50% { opacity: 0.85; transform: scale(1); } }
+  @keyframes brillo { 0%, 100% { box-shadow: 0 0 0 0 rgb(62 230 168 / 0.5); } 50% { box-shadow: 0 0 0 10px rgb(62 230 168 / 0); } }
+  @keyframes armar { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
   @keyframes abrir { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
 }
 
@@ -90,6 +96,23 @@
     radial-gradient(ellipse at 50% 100%, rgb(229 23 126 / 0.25), transparent 55%),
     repeating-conic-gradient(rgb(255 255 255 / 0.035) 0% 25%, transparent 0% 50%);
   background-size: auto, auto, 32px 32px;
+}
+
+/* Destello que cruza una card al pasar el ratón (solo transform, sin repintar el fondo). */
+@utility destello {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.4), transparent);
+    transform: translateX(0) skewX(-18deg);
+    transition: transform 0.9s ease;
+    pointer-events: none;
+  }
+  &:hover::after { transform: translateX(420%) skewX(-18deg); }
 }
 
 /* Entrada al desplazarse; se respeta el movimiento reducido. */
