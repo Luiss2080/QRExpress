@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, PlayCircle, ScanLine } from "lucide-react";
-import { Mascota } from "@/components/marca/Mascota";
+import { MallaViva } from "@/components/ui/MallaViva";
+import { QrVivo } from "@/components/ui/QrVivo";
 import { Contador } from "../Contador";
 import { Generador } from "../Generador";
 
@@ -13,8 +14,16 @@ const CIFRAS = [
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden fondo-modulos-oscuro px-4 pt-28 pb-16 sm:px-6 sm:pt-36">
-      <Mascota className="absolute top-32 -left-6 -z-10 hidden size-40 -rotate-12 animate-flotar opacity-30 xl:block" />
-      <Mascota className="absolute top-52 -right-6 -z-10 hidden size-44 rotate-12 animate-flotar opacity-30 [animation-delay:-3s] xl:block" />
+      <MallaViva columnas={14} filas={12} className="top-24 -left-4 hidden h-72 w-80 opacity-70 xl:block" />
+      <MallaViva columnas={14} filas={12} tono="menta" className="top-40 -right-4 hidden h-72 w-80 opacity-60 xl:block" />
+      <figure className="absolute top-36 left-6 -z-10 hidden w-44 -rotate-6 animate-flotar text-center 2xl:block [--giro:-6deg]">
+        <QrVivo texto="https://qrexpress.bo/carta" etiqueta="Ejemplo de código de una carta" />
+        <figcaption className="mt-2 text-sm font-bold text-white/85">Carta del día</figcaption>
+      </figure>
+      <figure className="absolute top-44 right-6 -z-10 hidden w-44 rotate-6 animate-flotar text-center [animation-delay:-3s] 2xl:block [--giro:6deg]">
+        <QrVivo texto="https://wa.me/59175522261" etiqueta="Ejemplo de código de WhatsApp" />
+        <figcaption className="mt-2 text-sm font-bold text-white/85">Pedidos por WhatsApp</figcaption>
+      </figure>
       <div className="mx-auto max-w-5xl text-center">
         <p className="mx-auto inline-flex animate-aparecer items-center gap-2 rounded-full border border-menta/40 bg-menta/10 px-4 py-1.5 text-sm font-bold text-menta">
           <ScanLine className="size-4" aria-hidden="true" />
