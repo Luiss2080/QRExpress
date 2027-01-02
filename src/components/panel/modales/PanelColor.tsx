@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { MallaViva } from "@/components/ui/MallaViva";
+import { IlustracionQr } from "./IlustracionQr";
 
 export type DatoPanel = { etiqueta: string; valor: string };
 export type PanelDatos = { area: string; icono: LucideIcon; destacado?: DatoPanel; datos?: DatoPanel[]; lista?: { titulo: string; filas: { texto: string; valor: string }[] }; pie?: string };
@@ -11,7 +12,7 @@ export function PanelColor({ area, icono: Icono, destacado, datos = [], lista, p
   return (
     <div className="relative isolate flex flex-col items-center gap-4 overflow-hidden text-center">
       <MallaViva columnas={12} filas={8} tono="menta" className="-top-6 -right-8 h-24 w-40 opacity-20" />
-      <span className="flex size-16 animate-brillo items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30"><Icono className="size-8 text-menta" aria-hidden="true" /></span>
+      <IlustracionQr icono={Icono} />
       <p className="text-xs font-extrabold tracking-[0.18em] text-menta uppercase">{area}</p>
       {destacado && (
         <div className="w-full rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
