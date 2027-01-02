@@ -50,7 +50,7 @@ export function Modal({ abierto, alCerrar, ocupado = false, titulo, subtitulo, i
             <button type="button" onClick={alCerrar} disabled={ocupado} aria-label="Cerrar" className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-grafito/15 hover:border-fucsia hover:text-fucsia disabled:opacity-50"><X className="size-4" aria-hidden="true" /></button>
           </header>
           <div className="min-h-0 flex-1 p-5 sm:p-6 md:overflow-y-auto">{children}</div>
-          <footer className="sticky bottom-0 flex shrink-0 flex-wrap items-center justify-center gap-3 border-t border-grafito/10 bg-grafito/4 px-5 py-4 sm:px-6">{pie}</footer>
+          <footer className="sticky bottom-0 flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-grafito/10 bg-tiza px-3 py-3 sm:gap-3 sm:px-6 sm:py-4">{pie}</footer>
         </Cuerpo>
       </motion.section>
     </motion.div>,
@@ -58,5 +58,5 @@ export function Modal({ abierto, alCerrar, ocupado = false, titulo, subtitulo, i
   );
 }
 
-export const BOTON = "flex h-11 min-w-32 items-center justify-center gap-2 rounded-xl bg-fucsia px-5 text-sm font-extrabold text-white shadow-md shadow-fucsia/25 transition hover:bg-fucsia-hondo disabled:opacity-60";
-export const BOTON_SUAVE = "flex h-11 min-w-28 items-center justify-center gap-2 rounded-xl border border-grafito/20 bg-white px-5 text-sm font-bold transition hover:border-fucsia hover:text-fucsia disabled:opacity-50";
+export const BOTON = "flex h-11 items-center justify-center gap-2 rounded-xl bg-fucsia px-4 sm:min-w-32 sm:px-5 text-sm font-extrabold text-white shadow-md shadow-fucsia/25 transition hover:bg-fucsia-hondo disabled:opacity-60";
+export const BOTON_SUAVE = "flex h-11 items-center justify-center gap-2 rounded-xl border border-grafito/20 bg-white px-4 sm:min-w-28 sm:px-5 text-sm font-bold transition hover:border-fucsia hover:text-fucsia disabled:opacity-50";
