@@ -1,7 +1,7 @@
 "use client";
 
 import { useOpciones } from "../modulos/useOpciones";
-import { iconoDeCampo } from "./iconos-campo";
+import { IconoCampo } from "./iconos-campo";
 import type { CampoForm } from "../modulos/tipos";
 
 type Props = { c: CampoForm; valor: string; error?: string; alCambiar: (v: string) => void };
@@ -42,14 +42,13 @@ export function CampoFormulario({ c, valor, error, alCambiar }: Props) {
     const tipo = c.tipo === "fecha" ? "date" : c.tipo === "email" ? "email" : c.tipo === "clave" ? "password" : "text";
     control = <input {...comun} type={tipo} value={valor} autoComplete={c.tipo === "clave" ? "new-password" : "off"} onChange={(e) => alCambiar(e.target.value)} className={`${ENTRADA} ${borde}`} />;
   }
-  const Icono = iconoDeCampo(c.nombre, c.tipo);
   const conIcono = c.tipo !== "bool" && c.tipo !== "color";
   return (
     <label className={`group flex min-w-0 flex-col gap-1 text-sm font-extrabold ${c.ancho === "completo" ? "sm:col-span-2" : ""}`}>
       <span>{c.etiqueta}{c.requerido && <span className="text-fucsia" aria-hidden="true"> *</span>}</span>
       {conIcono ? (
         <span className="relative block">
-          <Icono className={`pointer-events-none absolute left-3 size-4.5 text-fucsia transition group-focus-within:scale-110 group-focus-within:text-menta-hondo ${c.tipo === "area" ? "top-3" : "top-1/2 -translate-y-1/2"}`} aria-hidden="true" />
+          <IconoCampo nombre={c.nombre} tipo={c.tipo} className={`pointer-events-none absolute left-3 size-4.5 text-fucsia transition group-focus-within:scale-110 group-focus-within:text-menta-hondo ${c.tipo === "area" ? "top-3" : "top-1/2 -translate-y-1/2"}`} aria-hidden="true" />
           {control}
         </span>
       ) : control}
