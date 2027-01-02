@@ -18,7 +18,6 @@ export function useModal(abierto: boolean, alCerrar: () => void, ocupado = false
     const id = Symbol("modal");
     pila.push(id);
     const previo = document.activeElement as HTMLElement | null;
-    const alFondo = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const primero = caja.current?.querySelector<HTMLElement>("[data-foco-inicial]") ?? caja.current?.querySelector<HTMLElement>(FOCO);
     primero?.focus();
@@ -42,7 +41,8 @@ export function useModal(abierto: boolean, alCerrar: () => void, ocupado = false
     return () => {
       document.removeEventListener("keydown", alTeclear, true);
       pila.splice(pila.indexOf(id), 1);
-      document.body.style.overflow = alFondo;
+      // El fondo vuelve a desplazarse solo cuando no queda ningún modal, sin importar el orden de cierre.
+      if (!pila.length) document.body.style.overflow = "";
       previo?.focus?.();
     };
   }, [abierto]);
