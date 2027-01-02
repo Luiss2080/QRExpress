@@ -3,21 +3,16 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { Bell, CalendarDays, ChevronDown, LogOut, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { Bell, CalendarDays, LogOut, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { Logo, Marca } from "@/components/marca/Logo";
 import { Mascota } from "@/components/marca/Mascota";
 import { modulosVisibles, ROLES, type Rol } from "@/lib/permisos";
 import { BuscadorModulos } from "./BuscadorModulos";
 import { MallaViva } from "@/components/ui/MallaViva";
 import { GRUPOS, type ConteoClave } from "./navegacion";
+import { MenuGrupos } from "./MenuGrupos";
 
 type Props = { usuario: { nombre: string; email: string; rol: Rol }; conteos: Record<ConteoClave, number>; children: React.ReactNode };
-
-const TONO_GRUPO = {
-  fucsia: "bg-fucsia/25 text-fucsia-claro ring-1 ring-fucsia/40",
-  menta: "bg-menta/20 text-menta ring-1 ring-menta/40",
-  mixto: "bg-linear-to-br from-fucsia/30 to-menta/30 text-white ring-1 ring-white/25",
-};
 
 function activo(ruta: string, href: string) {
   return href === "/panel" ? ruta === "/panel" : ruta.startsWith(href);
@@ -28,7 +23,6 @@ export function PanelShell({ usuario, conteos, children }: Props) {
   const router = useRouter();
   const [plegado, setPlegado] = useState(false);
   const [movil, setMovil] = useState(false);
-  const [cerrados, setCerrados] = useState<Record<string, boolean>>({});
   const [perfil, setPerfil] = useState(false);
   const [ahora, setAhora] = useState<Date | null>(null);
 
@@ -78,35 +72,7 @@ export function PanelShell({ usuario, conteos, children }: Props) {
           <button onClick={() => setMovil(false)} aria-label="Cerrar navegación" className="flex size-9 items-center justify-center rounded-lg hover:bg-white/10 lg:hidden"><X className="size-5" aria-hidden="true" /></button>
         </div>
         <MallaViva columnas={16} filas={10} tono="mixto" className="right-0 bottom-0 h-64 w-72 opacity-25" />
-        <nav aria-label="Módulos del panel" className="relative z-10 flex-1 space-y-2 overflow-y-auto p-3">
-          {grupos.map((g) => (
-            <section key={g.titulo} aria-label={g.titulo}>
-              <button onClick={() => setCerrados((c) => ({ ...c, [g.titulo]: !c[g.titulo] }))} aria-expanded={!cerrados[g.titulo]} title={g.titulo} className="group/g flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-white/6">
-                <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition group-hover/g:scale-110 ${TONO_GRUPO[g.tono]}`}><g.icono className="size-5" aria-hidden="true" /></span>
-                <span className={`min-w-0 flex-1 ${plegado ? "lg:hidden" : ""}`}>
-                  <b className="block text-sm">{g.titulo}</b>
-                  <small className="block text-xs text-white/65">{g.detalle}</small>
-                </span>
-                <ChevronDown className={`size-4 text-white/60 transition ${cerrados[g.titulo] ? "-rotate-90" : ""} ${plegado ? "lg:hidden" : ""}`} aria-hidden="true" />
-              </button>
-              {!cerrados[g.titulo] && (
-                <div className="mt-1 space-y-0.5">
-                  {g.items.map((i) => {
-                    const on = activo(ruta, i.href);
-                    const n = i.conteo ? conteos[i.conteo] : undefined;
-                    return (
-                      <Link key={i.href} href={i.href} onClick={() => setMovil(false)} title={i.texto} aria-current={on ? "page" : undefined} className={`group relative flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${on ? "bg-menta text-grafito shadow-[0_0_24px_rgb(62_230_168/0.5)] before:absolute before:top-2 before:-left-3 before:h-7 before:w-1.5 before:rounded-full before:bg-fucsia" : "text-white/85 hover:translate-x-1 hover:bg-white/8 hover:text-white"}`}>
-                        <i.icono className="size-5 shrink-0 transition group-hover:scale-110" aria-hidden="true" />
-                        <span className={`flex-1 ${plegado ? "lg:hidden" : ""}`}>{i.texto}</span>
-                        {n !== undefined && <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${on ? "bg-grafito text-menta" : "bg-white/12"} ${plegado ? "lg:hidden" : ""}`}>{n}</span>}
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          ))}
-        </nav>
+        <MenuGrupos grupos={grupos} conteos={conteos} activo={(href) => activo(ruta, href)} plegado={plegado} alNavegar={() => setMovil(false)} />
         <div className={`relative z-10 m-3 flex items-center gap-3 rounded-2xl bg-white/6 p-3 ${plegado ? "lg:hidden" : ""}`}>
           <Mascota className="size-10 shrink-0" />
           <p className="text-xs text-white/80">Cuadri vigila tus códigos: pausa los que no usas para no gastar escaneos.</p>
