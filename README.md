@@ -116,3 +116,9 @@ Pasada de diseño comercial (1-ene-2027). Diagnóstico en `docs/riqueza-visual.m
 - **Panel:** menú con iconos de color por categoría, barra y resplandor en el ítem activo; encabezado de módulo con banda de color; cifras con franja y destello; panel de color de los modales con cuadrícula; ilustración propia en estados vacíos.
 
 ![El taller del QR](docs/screenshots/taller.png)
+
+## Modales del panel
+
+| Crear | Editar |
+|---|---|
+| ![Modal para crear un código](docs/screenshots/modal-crear.png) | ![Modal para editar un código](docs/screenshots/modal-editar.png) |
