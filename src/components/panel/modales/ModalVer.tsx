@@ -32,7 +32,7 @@ export function ModalVer({ ui, fila, puedeEditar, puedeBorrar, alCerrar, alEdita
       pie={<>
         <button type="button" onClick={alCerrar} className={BOTON_SUAVE}>Cerrar</button>
         {puedeEditar && <button type="button" onClick={alEditar} className={BOTON}><Pencil className="size-4" aria-hidden="true" /> Editar</button>}
-        {puedeBorrar && <button type="button" onClick={alBorrar} className="flex h-11 min-w-28 items-center justify-center gap-2 rounded-xl border border-fucsia/40 bg-fucsia-pastel px-5 text-sm font-extrabold text-fucsia-hondo hover:bg-fucsia hover:text-white"><Trash2 className="size-4" aria-hidden="true" /> Borrar</button>}
+        {puedeBorrar && <button type="button" onClick={alBorrar} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-fucsia/40 bg-fucsia-pastel px-4 sm:min-w-28 sm:px-5 text-sm font-extrabold text-fucsia-hondo hover:bg-fucsia hover:text-white"><Trash2 className="size-4" aria-hidden="true" /> Borrar</button>}
       </>}>
       <div className="grid gap-3 sm:grid-cols-2">
         {f.detalles.map((d) => (
