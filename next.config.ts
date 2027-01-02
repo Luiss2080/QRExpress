@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // El indicador de desarrollo se posaba sobre el botón del chat de la esquina.
+  devIndicators: false,
 };
 
 export default nextConfig;
