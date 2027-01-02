@@ -23,14 +23,14 @@ export function Modal({ abierto, alCerrar, ocupado = false, titulo, subtitulo, i
   const idTitulo = useId();
   // Al empezar la salida se suelta el foco y la pila, para no pisar al modal que entra.
   const presente = useIsPresent();
-  const caja = useModal(abierto && presente, alCerrar, ocupado);
+  const cajaRef = useModal(abierto && presente, alCerrar, ocupado);
   if (!abierto) return null;
   const Cuerpo = alEnviar ? "form" : "div";
   return createPortal(
     <motion.div role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget && !ocupado) alCerrar(); }}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}
       className={`fixed inset-0 z-50 flex items-center justify-center bg-grafito/70 p-3 text-grafito backdrop-blur-sm sm:p-5 ${presente ? "" : "pointer-events-none"}`}>
-      <motion.section ref={(n) => { caja.current = n; }} role="dialog" aria-modal="true" aria-labelledby={idTitulo}
+      <motion.section ref={cajaRef} role="dialog" aria-modal="true" aria-labelledby={idTitulo}
         initial={{ y: 36, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 28, scale: 0.97 }} transition={{ type: "spring", damping: 26, stiffness: 300 }}
         className={`flex max-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-y-auto rounded-3xl bg-white shadow-2xl ring-1 ring-white/20 md:flex-row md:overflow-hidden ${ancho === "ancho" ? "max-w-5xl" : "max-w-3xl"}`}>
         <aside className="relative shrink-0 overflow-hidden bg-linear-to-br from-grafito via-grafito-2 to-fucsia-hondo p-5 text-white md:w-80 md:overflow-y-auto md:p-6">
