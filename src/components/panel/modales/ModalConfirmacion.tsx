@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useIsPresent } from "framer-motion";
 import { Loader2, Trash2, TriangleAlert } from "lucide-react";
 import { useModal } from "./pila";
 import { BOTON_SUAVE } from "./Modal";
@@ -9,13 +10,17 @@ import { BOTON_SUAVE } from "./Modal";
 type Props = { abierto: boolean; titulo: string; texto: string; confirmar: string; ocupado?: boolean; error?: string; alConfirmar: () => void; alCancelar: () => void };
 
 /** Confirmación propia (nunca window.confirm): se abre encima de otros modales y Escape la cierra primero. */
-export function ModalConfirmacion({ abierto, titulo, texto, confirmar, ocupado = false, error, alConfirmar, alCancelar }: Props) {
+export function ModalConfirmacion(props: Props) {
+  return <AnimatePresence>{props.abierto && <Caja key="confirmar" {...props} />}</AnimatePresence>;
+}
+
+function Caja({ titulo, texto, confirmar, ocupado = false, error, alConfirmar, alCancelar }: Props) {
   const id = useId();
-  const caja = useModal(abierto, alCancelar, ocupado);
-  if (!abierto) return null;
+  const presente = useIsPresent();
+  const caja = useModal(presente, alCancelar, ocupado);
   return createPortal(
-    <div role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget && !ocupado) alCancelar(); }} className="fixed inset-0 z-[60] flex items-center justify-center bg-grafito/75 p-4 text-grafito backdrop-blur-sm">
-      <section ref={caja} role="alertdialog" aria-modal="true" aria-labelledby={id} className="animate-abrir w-full max-w-md overflow-hidden rounded-3xl bg-white text-center shadow-2xl">
+    <motion.div role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget && !ocupado) alCancelar(); }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={`fixed inset-0 z-[60] flex items-center justify-center bg-grafito/75 p-4 text-grafito backdrop-blur-sm ${presente ? "" : "pointer-events-none"}`}>
+      <motion.section ref={(n) => { caja.current = n; }} role="alertdialog" aria-modal="true" aria-labelledby={id} initial={{ y: 30, scale: 0.9 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, scale: 0.95 }} transition={{ type: "spring", damping: 22, stiffness: 320 }} className="w-full max-w-md overflow-hidden rounded-3xl bg-white text-center shadow-2xl">
         <div className="bg-linear-to-br from-fucsia-pastel to-white px-6 pt-7 pb-4">
           <span className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-fucsia text-white shadow-lg shadow-fucsia/30"><TriangleAlert className="size-8" aria-hidden="true" /></span>
           <h2 id={id} className="mt-4 font-titulo text-xl font-extrabold">{titulo}</h2>
@@ -28,8 +33,8 @@ export function ModalConfirmacion({ abierto, titulo, texto, confirmar, ocupado =
             {ocupado ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Trash2 className="size-4" aria-hidden="true" />} {confirmar}
           </button>
         </div>
-      </section>
-    </div>,
+      </motion.section>
+    </motion.div>,
     document.body,
   );
 }
