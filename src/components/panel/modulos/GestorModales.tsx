@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import type { Cifra } from "../Cifras";
 import { ModalConfirmacion } from "../modales/ModalConfirmacion";
 import { ModalFormulario } from "../modales/ModalFormulario";
@@ -42,16 +43,18 @@ export function GestorModales({ ui, peticion, alCambiar, resumen, puedeEditar, p
   const cancelar = () => { setBorrando(null); setError(""); if (peticion?.tipo === "borrar") alCambiar(null); };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
       {peticion?.tipo === "ver" && (
-        <ModalVer ui={ui} fila={peticion.fila} puedeEditar={puedeEditar} puedeBorrar={puedeBorrar} alCerrar={() => alCambiar(null)}
+        <ModalVer key="ver" ui={ui} fila={peticion.fila} puedeEditar={puedeEditar} puedeBorrar={puedeBorrar} alCerrar={() => alCambiar(null)}
           alEditar={() => alCambiar({ tipo: "editar", fila: peticion.fila })} alBorrar={() => { setError(""); setBorrando(peticion.fila); }} />
       )}
       {(peticion?.tipo === "editar" || peticion?.tipo === "crear") && (
-        <ModalFormulario ui={ui} fila={peticion.tipo === "editar" ? peticion.fila : null} resumen={resumen} alCerrar={() => alCambiar(null)} alGuardado={() => { alCambiar(null); alActualizar(); }} />
+        <ModalFormulario key="formulario" ui={ui} fila={peticion.tipo === "editar" ? peticion.fila : null} resumen={resumen} alCerrar={() => alCambiar(null)} alGuardado={() => { alCambiar(null); alActualizar(); }} />
       )}
+      </AnimatePresence>
       <ModalConfirmacion abierto={Boolean(objetivo)} ocupado={ocupado} error={error} confirmar="Sí, borrar" titulo={`¿Borrar ${ui.singular}?`}
         texto={`Vas a borrar «${nombre}». Esta acción no se puede deshacer.`} alConfirmar={borrar} alCancelar={cancelar} />
-    </>
+    </MotionConfig>
   );
 }
